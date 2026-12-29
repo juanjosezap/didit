@@ -1,0 +1,6 @@
+tools/
+reports/
+app/out/
+*.ks
+*.idsig
+__pycache__/
