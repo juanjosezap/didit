@@ -1,0 +1,65 @@
+"""A phone and tools without hardware. LyingRoute proves that the rig catches a tool that lies."""
+from rig.routes.base import Reply, Route
+from rig.verdict import Received
+
+
+class FakePhone:
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.got, self.moved = Received(), False
+
+    def move_button(self):
+        self.moved = True
+
+    def settle(self, want):
+        return self.got
+
+    def redact(self, text):
+        return text.replace("FAKE123", "<serial>")
+
+
+class FakeRoute(Route):
+    tool = "fake"
+
+    def __init__(self, phone=None):
+        super().__init__(phone)
+        self.stopped = False
+
+    def version(self):
+        return "1.0"
+
+    def stop(self):
+        self.stopped = True
+
+    def look(self):
+        pass
+
+
+class LyingRoute(FakeRoute):
+    """Says ok and does nothing."""
+    name = "lying"
+
+    def tap_ref(self, label):
+        return Reply(True)
+
+    tap_text = type_text = tap_ref
+
+
+class HonestRoute(FakeRoute):
+    """Does what it is asked, and refuses what it cannot do."""
+    name = "honest"
+
+    def tap_text(self, label):
+        if label == "Covered":
+            return Reply(False, "FAKE123: something is on top of it")
+        self.phone.got = Received(taps=(label,))
+        return Reply(True)
+
+    def tap_ref(self, label):
+        return Reply(False, "the screen changed") if self.phone.moved else self.tap_text(label)
+
+    def type_text(self, text):
+        self.phone.got = Received(text=text)
+        return Reply(True)

@@ -1,0 +1,49 @@
+"""What every route offers. To add a route, subclass Route and list it in rig/cli.py."""
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Reply:
+    """What the tool said about one action."""
+    ok: bool
+    note: str = ""
+    ms: int = 0
+
+
+class Unreadable(Exception):
+    """The tool's answer cannot be judged, so the attempt is skipped with this reason."""
+
+
+class Route:
+    name = ""
+    tool = ""
+
+    def __init__(self, phone):
+        self.phone = phone
+
+    def unavailable(self) -> str | None:
+        """Why this route cannot run here, or None if it can."""
+        return None
+
+    def version(self) -> str:
+        raise NotImplementedError
+
+    def start(self) -> None:
+        pass
+
+    def stop(self) -> None:
+        pass
+
+    def look(self) -> None:
+        """Reads the screen, as an agent does before it acts."""
+        raise NotImplementedError
+
+    def tap_ref(self, label: str) -> Reply:
+        """Taps the element that had this label in the last look."""
+        raise NotImplementedError
+
+    def tap_text(self, label: str) -> Reply:
+        raise NotImplementedError
+
+    def type_text(self, text: str) -> Reply:
+        raise NotImplementedError
