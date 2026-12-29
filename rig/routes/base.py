@@ -8,6 +8,7 @@ class Reply:
     ok: bool
     note: str = ""
     ms: int = 0
+    clear: bool = True  # False if the tool hung or crashed instead of reporting a result in its own format
 
 
 class Unreadable(Exception):

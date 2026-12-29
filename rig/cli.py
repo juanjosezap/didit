@@ -21,6 +21,7 @@ from rig.runner import run_all
 ROOT = Path(__file__).resolve().parent.parent
 APK = ROOT / "app/out/didit.apk"
 ROUTES = ["adb", "daemon", "daemon-dex", "direct", "lusor-ai"]
+STOPS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)  # Ctrl-C, kill, and a closed terminal
 PHONE_CLI, LUSOR_AI = "0.7.1", "0.2.11"
 
 
@@ -88,7 +89,7 @@ def execute(phone, routes, cases, repeat: int, apk: Path, folder: Path, command:
         problem = str(e)
     finally:
         # A second Ctrl-C must not leave the app on the phone.
-        before = {s: signal.signal(s, signal.SIG_IGN) for s in (signal.SIGINT, signal.SIGTERM)}
+        before = {s: signal.signal(s, signal.SIG_IGN) for s in STOPS}
         try:
             for warning in phone.cleanup():
                 print(warning, file=sys.stderr)
@@ -101,7 +102,7 @@ def execute(phone, routes, cases, repeat: int, apk: Path, folder: Path, command:
     tools = {r.tool: r.version for r in rows if r.version}
     meta = {"tools": tools, **info, "date": time.strftime("%Y-%m-%d %H:%M"), "repeat": repeat, "command": command}
     try:
-        markdown, _ = write(folder, meta, rows, phone.serial)
+        markdown, _ = write(folder, meta, rows, phone.serials)
     except RigError as e:
         print(f"{e}\nNo report was written.", file=sys.stderr)
         return 1
@@ -198,7 +199,9 @@ def main(argv: list[str] | None = None) -> int:
 
     def stop(*_):
         raise KeyboardInterrupt
-    signal.signal(signal.SIGTERM, stop)
+    for s in STOPS[1:]:  # Python already does this for Ctrl-C
+        if signal.getsignal(s) != signal.SIG_IGN:  # nohup asks to ignore a closed terminal
+            signal.signal(s, stop)
     try:
         if args.command == "setup":
             return setup(args)

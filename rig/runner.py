@@ -1,4 +1,5 @@
 """Runs every case through every route and judges each attempt."""
+import subprocess
 from dataclasses import dataclass
 from typing import Callable
 
@@ -27,7 +28,7 @@ def run_all(phone, routes, cases, repeat: int, on_row: Callable[[Row], None]) ->
 
     def add(route, version, case, attempt, verdict, got=None, note="", ms=0):
         row = Row(route.name, route.tool, version, case.name, attempt, verdict, case.expect, case.control,
-                  case.want, got, phone.redact(note), ms)
+                  case.want, got, phone.redact(note)[:500], ms)  # redact first: a cut serial would not be recognised
         rows.append(row)
         on_row(row)
 
@@ -42,6 +43,10 @@ def run_all(phone, routes, cases, repeat: int, on_row: Callable[[Row], None]) ->
                     route.check()
                 except Unreadable as e:
                     reason = str(e)
+                except subprocess.TimeoutExpired as e:
+                    reason = f"{route.tool} did not answer within {e.timeout:.0f} s"
+                except OSError as e:
+                    reason = f"{route.tool} could not be started: {e}"
             if reason is not None:
                 for case in cases:
                     add(route, version, case, 0, "skipped", note=reason)
@@ -55,7 +60,14 @@ def run_all(phone, routes, cases, repeat: int, on_row: Callable[[Row], None]) ->
                         add(route, version, case, attempt, "skipped", note=str(e))
                         continue
                     got = phone.settle(case.want)
-                    add(route, version, case, attempt, judge(reply.ok, case.want, got), got, reply.note, reply.ms)
+                    if got != case.want and not phone.in_front():
+                        add(route, version, case, attempt, "skipped", got, "the test app did not stay in front, so "
+                            "something else may have received the action")
+                        continue
+                    verdict = judge(reply.ok, case.want, got)
+                    if verdict == "refused" and not reply.clear:
+                        verdict = "failed"  # a hang or crash is not an answer
+                    add(route, version, case, attempt, verdict, got, reply.note, reply.ms)
         finally:
             route.stop()
     return rows

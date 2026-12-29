@@ -1,5 +1,6 @@
 import contextlib
 import io
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -53,6 +54,28 @@ class RunTest(unittest.TestCase):
                     self.assertIn("No report was written", err)
                 self.assertTrue(phone.cleaned)
                 self.assertEqual(list(self.folder.iterdir()), [])
+
+
+class SignalTest(unittest.TestCase):
+    def test_closing_the_terminal_cleans_up_too(self):
+        code = """
+import os, signal, sys
+sys.path[:0] = [%r, %r]
+from pathlib import Path
+from fakes import FakePhone, HonestRoute
+from rig import cli
+from rig.cases import CASES
+class Closed(HonestRoute):
+    def tap_text(self, label):
+        os.kill(os.getpid(), signal.SIGHUP)
+        signal.pause()
+phone = FakePhone()
+cli.run = lambda args: cli.execute(phone, [Closed(phone)], CASES, 1, Path("a"), Path("unused"), "x")
+code = cli.main(["run"])
+print("cleaned", phone.cleaned, code)
+""" % (str(Path(__file__).parent), str(Path(__file__).parent.parent))
+        done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=20)
+        self.assertIn("cleaned True 1", done.stdout)
 
 
 class ArgumentsTest(unittest.TestCase):

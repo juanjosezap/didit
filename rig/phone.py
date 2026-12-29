@@ -15,6 +15,8 @@ PACKAGE = "dev.didit"
 ACTIVITY = f"{PACKAGE}/.Main"
 SHARED = "/data/local/tmp"
 HELPER_FILE = f"{SHARED}/lusor-android-engine.dex"
+# Files Lusor's tools are known to leave: helpers, and Direct ADB's copy of the last screen.
+TOOL_FILES = f"{SHARED}/lusor-* /sdcard/window_dump.xml"
 
 
 class RigError(Exception):
@@ -48,6 +50,7 @@ class Phone:
     def __init__(self, serial: str, run=subprocess.run, sleep=time.sleep, clock=time.monotonic):
         self.serial, self.run, self.sleep, self.clock = serial, run, sleep, clock
         self.run_id = ""
+        self.serials = [serial]
         self.files_before: set[str] | None = None
 
     def adb(self, *args: str, timeout: float = 30) -> str:
@@ -67,9 +70,14 @@ class Phone:
         return self.adb("shell", " ".join(shlex.quote(a) for a in args), **kw)
 
     def _tool_files(self) -> set[str]:
-        return {f for f in self.shell("ls", SHARED).split() if re.fullmatch(r"lusor-[\w.-]+", f)}
+        found = self.adb("shell", f"ls -d {TOOL_FILES} 2>/dev/null; true").split()
+        return {f for f in found if re.fullmatch(r"/[\w./-]+", f)}
 
     def install(self, apk: Path) -> None:
+        hardware = self.shell("getprop", "ro.serialno").strip()  # differs from the adb name over Wi-Fi
+        if len(hardware) >= 6 and hardware.lower() not in (self.serial.lower(), "unknown"):
+            self.serials.append(hardware)
+        self.shell("rm", "-f", HELPER_FILE)  # an old one would look as if the helper had started
         self.files_before = self._tool_files()
         try:
             self.adb("uninstall", PACKAGE)  # a copy signed with another key would block the install
@@ -90,23 +98,34 @@ class Phone:
 
         def remove_files():
             new = self._tool_files() - self.files_before if self.files_before is not None else set()
-            self.shell("rm", "-f", HELPER_FILE, *sorted(f"{SHARED}/{f}" for f in new))
+            self.shell("rm", "-f", HELPER_FILE, *sorted(new))
 
+        self._wait_for_late_keys()
         warnings = []
         for what, step in ((f"the test app ({PACKAGE})", remove_app),
-                           (f"the tools' helper files (in {SHARED})", remove_files)):
+                           ("the tools' files", remove_files)):
             try:
                 step()
             except RigError as e:
                 warnings.append(f"Could not confirm that {what} was removed from the phone: {e}")
         return warnings
 
+    def _wait_for_late_keys(self) -> None:
+        """After an interrupted action, Android may still be typing. That must land in the test app, not elsewhere."""
+        end, last = self.clock() + 15, self._state()
+        while last is not None and self.clock() < end:
+            self.sleep(1)
+            state = self._state()
+            if state == last:
+                return
+            last = state
+
     def require_front(self) -> None:
-        if not self._in_front():
+        if not self.in_front():
             raise RigError("Stopped: the test app is not in front, so nothing was sent. "
                            "Unlock the phone, close anything on top and run again.")
 
-    def _in_front(self) -> bool:
+    def in_front(self) -> bool:
         focus = [l for l in self.shell("dumpsys", "window").splitlines() if "mCurrentFocus" in l]
         return any(f"{PACKAGE}/" in l for l in focus)
 
@@ -126,7 +145,7 @@ class Phone:
         end = self.clock() + 10
         while self.clock() < end:
             state = self._state()
-            if state is not None and ready(state) and self._in_front():
+            if state is not None and ready(state) and self.in_front():
                 return
             self.sleep(0.2)
         if self._state() is not None:
@@ -178,9 +197,10 @@ class Phone:
         return {"model": f"{prop('ro.product.manufacturer')} {prop('ro.product.model')}".strip(),
                 "android": prop("ro.build.version.release")}
 
-    def usb_count(self) -> int:
-        return sum("usb:" in line for line in self.adb("devices", "-l").splitlines())
+    def usb_phones(self) -> list[str]:
+        return [line.split()[0] for line in self.adb("devices", "-l").splitlines() if " usb:" in line]
 
     def redact(self, text: str) -> str:
-        text = re.sub(re.escape(self.serial), "<serial>", text, flags=re.IGNORECASE)
+        for serial in self.serials:
+            text = re.sub(re.escape(serial), "<serial>", text, flags=re.IGNORECASE)
         return text.replace(str(Path.home()), "~")

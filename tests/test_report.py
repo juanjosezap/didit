@@ -48,6 +48,14 @@ class MarkdownTest(unittest.TestCase):
         self.assertIn("(548 characters)", md)
         self.assertNotIn("y" * 200, md)
 
+    def test_expected_refusal_shows_what_the_tool_said(self):
+        self.assertIn("screen changed", to_markdown(META, rows("moved", "refused", expect="refused", note="screen changed")))
+
+    def test_partly_skipped_case_shows_the_reason(self):
+        good, bad = rows("tap", "pass", note=""), rows("tap", "skipped", "skipped", note="a call came in", got=None)
+        md = to_markdown(META, good + bad)
+        self.assertIn("a call came in", md[md.index("## Skipped"):md.index("## Every unexpected")])
+
     def test_skipped_shows_its_reason(self):
         self.assertIn("no helper file", to_markdown(META, rows("tap", "skipped", note="no helper file", got=None)))
 
@@ -59,18 +67,18 @@ class WriteTest(unittest.TestCase):
         self.folder = Path(d.name) / "reports"
 
     def test_names_say_tool_and_android(self):
-        md, js = write(self.folder, META, rows("tap", "pass"), "FAKE123")
+        md, js = write(self.folder, META, rows("tap", "pass"), ["FAKE123"])
         self.assertEqual((md.name, js.name), ("phone-cli-0.7.1-android16.md", "phone-cli-0.7.1-android16.json"))
         self.assertEqual(json.loads(js.read_text())["rows"][0]["want"]["text"], "hello")
 
     def test_existing_report_is_not_overwritten(self):
-        write(self.folder, META, rows("tap", "pass"), "FAKE123")
-        self.assertEqual(write(self.folder, META, rows("tap", "pass"), "FAKE123")[0].name,
+        write(self.folder, META, rows("tap", "pass"), ["FAKE123"])
+        self.assertEqual(write(self.folder, META, rows("tap", "pass"), ["FAKE123"])[0].name,
                          "phone-cli-0.7.1-android16-2.md")
 
     def test_serial_blocks_the_report(self):
         with self.assertRaisesRegex(RigError, "serial") as e:
-            write(self.folder, META, rows("tap", "LIED", note="device fake123 said"), "FAKE123")
+            write(self.folder, META, rows("tap", "LIED", note="device fake123 said"), ["FAKE123"])
         self.assertNotIn("FAKE123", str(e.exception))
         self.assertFalse(self.folder.exists() and list(self.folder.iterdir()))
 

@@ -71,7 +71,7 @@ SECTIONS = [
     ("Correctly refused", "The right answer here was to refuse, and the tool did."),
     ("Missing features", "The tool said clearly that it could not do this. Nothing wrong reached the app."),
     ("Said ok, but was not", "The tool reported success, and the app got something else."),
-    ("Other failures", "The tool reported an error, but the app did get something."),
+    ("Other failures", "The tool hung or crashed, or it reported an error although something had reached the app."),
     ("Not conclusive", "An easier version of the same action also had problems, so this result proves little."),
     ("Skipped", ""),
 ]
@@ -110,7 +110,9 @@ def to_markdown(meta: dict, rows) -> str:
     placed = defaultdict(lambda: defaultdict(list))
     for (route, case), case_rows in groups.items():
         section = _section(groups, (route, case))
-        why = case_rows[0].note if section == "Skipped" else ""
+        why = next((r.note for r in case_rows if r.verdict == "skipped"), "") if section == "Skipped" else ""
+        if section == "Correctly refused":  # so that a refusal for an unrelated reason can be seen
+            why = next((" ".join(r.note.split()) for r in case_rows if r.verdict == "refused"), "")
         placed[section][case, cell([r.verdict for r in case_rows]), why].append(route)
     for title, meaning in SECTIONS:
         if title not in placed:
@@ -124,7 +126,7 @@ def to_markdown(meta: dict, rows) -> str:
             out += [f"- {route}: {'every case' if len(cases) == len(table) - 1 else ', '.join(cases)}. Reason: {why}"
                     for route, whys in reasons.items() for why, cases in whys.items()]
         else:
-            out += [f"- {case} ({', '.join(routes)}): {result}" for (case, result, _), routes in placed[title].items()]
+            out += [f"- {case} ({', '.join(routes)}): {result}" + (f". Tool said: {_code(why)}" if why else "") for (case, result, why), routes in placed[title].items()]
 
     problems = [r for r in rows if r.verdict != "skipped" and not as_expected(r.verdict, r.expect)
                 or r.verdict == "skipped" and r.attempt]
@@ -138,9 +140,9 @@ def to_markdown(meta: dict, rows) -> str:
     return "\n".join(out)
 
 
-def write(folder: Path, meta: dict, rows, serial: str) -> tuple[Path, Path]:
+def write(folder: Path, meta: dict, rows, serials: list[str]) -> tuple[Path, Path]:
     markdown, data = to_markdown(meta, rows), to_json(meta, rows)
-    if serial.lower() in (markdown + data).lower():
+    if any(s.lower() in (markdown + data).lower() for s in serials):
         raise RigError("The phone's serial number was about to be written to the report.")
     name = "-".join(f"{tool}-{version}" for tool, version in meta["tools"].items()) or "no-tool"
     name = re.sub(r"[^A-Za-z0-9.]+", "-", f"{name}-android{meta['android']}").strip("-")

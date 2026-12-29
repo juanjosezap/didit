@@ -5,9 +5,11 @@ from rig.verdict import Received
 
 class FakePhone:
     serial = "FAKE123"
+    serials = ["FAKE123"]
 
     def __init__(self):
         self.cleaned = False
+        self.front = True
         self.reset()
 
     def install(self, apk):
@@ -25,6 +27,9 @@ class FakePhone:
 
     def move_button(self):
         self.moved = True
+
+    def in_front(self):
+        return self.front
 
     def settle(self, want):
         return self.got

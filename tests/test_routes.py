@@ -21,7 +21,7 @@ SNAPSHOT = json.dumps({"ok": True, "seq": 943, "elements": [
 class RoutePhone(FakePhone):
     serial = "FAKE123"
 
-    def __init__(self, usb=1, helper=True):
+    def __init__(self, usb=("FAKE123",), helper=True):
         super().__init__()
         self.log, self.usb, self.helper = [], usb, helper
 
@@ -34,8 +34,8 @@ class RoutePhone(FakePhone):
     def reclaim_adb(self):
         self.log.append("reclaim")
 
-    def usb_count(self):
-        return self.usb
+    def usb_phones(self):
+        return list(self.usb)
 
     def helper_present(self):
         return self.helper
@@ -57,7 +57,7 @@ class Tool:
         return answer if isinstance(answer, Finished) else Finished(0, answer, "", 5)
 
 
-def phone_cli(mode="adb", *answers, usb=1, dex=None, helper=True, **kw):
+def phone_cli(mode="adb", *answers, usb=("FAKE123",), dex=None, helper=True, **kw):
     phone = RoutePhone(usb, helper)
     tool = Tool(phone, *answers)
     return PhoneCli(phone, Path("/x/phone"), mode, dex, run=tool, **kw), tool, phone
@@ -86,7 +86,12 @@ class PhoneCliTest(unittest.TestCase):
 
     def test_no_answer_is_an_error_with_a_note(self):
         reply = phone_cli("adb", subprocess.TimeoutExpired("phone", 90))[0].type_text("x")
-        self.assertEqual((reply.ok, reply.note), (False, "no answer after 90 s"))
+        self.assertEqual((reply.ok, reply.note, reply.clear), (False, "no answer after 90 s", False))
+
+    def test_only_an_answer_in_the_tools_own_format_is_a_clear_refusal(self):
+        self.assertTrue(phone_cli("adb", Finished(2, '{"ok":false,"error":"no"}', "", 5))[0].type_text("x").clear)
+        self.assertFalse(phone_cli("adb", Finished(101, "", "panicked", 5))[0].type_text("x").clear)
+        self.assertFalse(phone_cli("adb", Finished(1, '{"ok":true}', "", 5))[0].type_text("x").clear)
 
     def test_ref_comes_from_the_last_look(self):
         route, tool, _ = phone_cli("adb", SNAPSHOT)
@@ -120,10 +125,11 @@ class PhoneCliTest(unittest.TestCase):
             self.assertIn("700", phone_cli("direct", android_dir=Path(d))[0].unavailable())
             os.chmod(d, 0o700)
             self.assertIsNone(phone_cli("direct", android_dir=Path(d))[0].unavailable())
-            self.assertIn("more than one", phone_cli("direct", usb=2, android_dir=Path(d))[0].unavailable())
-            route, _, phone = phone_cli("direct", android_dir=Path(d))
-            phone.serial = "emulator-5554"
-            self.assertIn("USB", route.unavailable())
+            self.assertIn("more than one", phone_cli("direct", usb=("FAKE123", "FAKE456"), android_dir=Path(d))[0].unavailable())
+            for serial in ("emulator-5554", "1.2.3.4:5555", "adb-FAKE9-x._adb-tls-connect._tcp"):
+                route, _, phone = phone_cli("direct", android_dir=Path(d))  # another phone is the one on USB
+                phone.serial = serial
+                self.assertIn("USB", route.unavailable())
         self.assertIn("--helper-dex", phone_cli("daemon-dex")[0].unavailable())
         self.assertIn("--helper-dex", phone_cli("daemon-dex", dex=Path("/missing.dex"))[0].unavailable())
         self.assertIsNone(phone_cli("adb")[0].unavailable())
@@ -178,7 +184,8 @@ class LusorAiTest(unittest.TestCase):
 
     def test_failed_turn_keeps_its_error(self):
         reply = self.route(Finished(1, turn(success=False, error="stale_ref: moved"), "", 5))[0].tap_text("x")
-        self.assertEqual((reply.ok, reply.note), (False, "stale_ref: moved"))
+        self.assertEqual((reply.ok, reply.note, reply.clear), (False, "stale_ref: moved", True))
+        self.assertFalse(self.route(Finished(1, "", "crash", 5))[0].tap_text("x").clear)
 
     def test_ref_tap_is_a_new_turn_of_the_same_session(self):
         state = turn({"type": "state", "ok": True, "seq": 1, "elements": [{"ref": "e8", "text": "Moving"}]})

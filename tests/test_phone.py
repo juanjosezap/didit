@@ -135,21 +135,44 @@ class PhoneTest(unittest.TestCase):
             phone(adb).install(Path("a.apk"))
 
     def test_cleanup_removes_files_the_tools_left_but_not_older_ones(self):
-        adb = FakeAdb(**{"ls /data/local/tmp": ["lusor-old.dex\nmine.txt\n", "lusor-old.dex\nmine.txt\nlusor-clip-1.dex\nnew.txt\n"]})
+        old, new = "/data/local/tmp/lusor-old.dex\n", "/data/local/tmp/lusor-clip-1.dex\n/sdcard/window_dump.xml\n"
+        adb = FakeAdb(**{"ls -d": [old, old + new + "/data/local/tmp/lusor-$(x)\n"]})
         p = phone(adb)
         p.install(Path("a.apk"))
         p.cleanup()
-        removed = " ".join(c for c in adb.calls if "rm -f" in c)
+        removed = [c for c in adb.calls if "rm -f" in c][-1]
         self.assertIn("lusor-clip-1.dex", removed)
-        for kept in ("lusor-old.dex", "mine.txt", "new.txt"):
+        self.assertIn("/sdcard/window_dump.xml", removed)
+        for kept in ("lusor-old.dex", "$(x)"):
             self.assertNotIn(kept, removed)
+
+    def test_an_old_helper_file_is_removed_before_the_run(self):
+        adb = FakeAdb()
+        phone(adb).install(Path("a.apk"))  # otherwise it would look as if the helper had started
+        self.assertTrue(any("rm -f" in c and "lusor-android-engine.dex" in c for c in adb.calls))
+
+    def test_cleanup_lets_late_keys_land_in_the_test_app(self):
+        adb = FakeAdb(pm_list="package:dev.didit")
+        p = phone(adb)
+        adb.rules["state.json"] = [record("", "a"), record("", "ab"), record("", "abc")]
+        p.cleanup()
+        reads = [i for i, c in enumerate(adb.calls) if "state.json" in c]
+        self.assertGreater(len(reads), 3)
+        self.assertLess(max(reads), next(i for i, c in enumerate(adb.calls) if "uninstall" in c))
+        self.assertLess(p.clock(), 5)
+
+    def test_wifi_phone_hides_its_hardware_serial_too(self):
+        p = phone(FakeAdb(**{"ro.serialno": "HARDWARE9"}))
+        p.install(Path("a.apk"))
+        self.assertEqual(p.redact("on hardware9"), "on <serial>")
+        self.assertEqual(p.serials, [SERIAL, "HARDWARE9"])
 
     def test_cleanup_is_quiet_when_the_app_was_never_installed(self):
         self.assertEqual(phone(FakeAdb(uninstall=1, pm_list="")).cleanup(), [])
 
-    def test_usb_count_ignores_emulators_and_wifi(self):
+    def test_usb_phones_ignores_emulators_and_wifi(self):
         out = "List of devices attached\nFAKE123 device usb:1-2 model:A\nemulator-5554 device model:B\n1.2.3.4:5555 device model:C\nFAKE9 unauthorized usb:1-3\n"
-        self.assertEqual(phone(FakeAdb(devices=out)).usb_count(), 2)
+        self.assertEqual(phone(FakeAdb(devices=out)).usb_phones(), ["FAKE123", "FAKE9"])
 
 
 if __name__ == "__main__":

@@ -64,7 +64,7 @@ The `daemon-dex` route needs Lusor's helper file, which is not in the npm packag
 - `LIED`: the tool said ok, and the app got something else or nothing.
 - `refused`: the tool reported an error, and nothing reached the app. This is the right answer when a button has moved or is covered. Otherwise it is a missing feature.
 - `false alarm`: the tool reported an error, but the app got the right thing.
-- `failed`: the tool reported an error, and the app got something wrong.
+- `failed`: the tool hung or crashed, or it reported an error and the app got something wrong.
 - `skipped`: not tested, with the reason.
 
 `LIED` describes the result, not anyone's intent. Harder cases have an easier control case. If the control has problems too, the report calls the result "not conclusive".

@@ -58,7 +58,7 @@ class LusorAi(Route):
             done = self.run([str(self.binary), "interact", *where, "--artifacts", str(self.folder),
                              "--direct", json.dumps([action], ensure_ascii=False)], clean_env(), TIMEOUT)
         except subprocess.TimeoutExpired:
-            return Reply(False, f"no answer after {TIMEOUT} s", TIMEOUT * 1000), {}, []
+            return Reply(False, f"no answer after {TIMEOUT} s", TIMEOUT * 1000, clear=False), {}, []
         try:
             answer = json.loads(done.out)
             actions = json.loads(answer.get("output") or "[]")
@@ -66,8 +66,8 @@ class LusorAi(Route):
             answer, actions = None, []
         if not isinstance(answer, dict) or "success" not in answer:
             if done.code == 0:
-                raise Unreadable(f"lusor-ai reported success, but not in a form that can be read: {done.out[:200]}")
-            return Reply(False, (done.err or done.out).strip()[:500], done.ms), {}, []
+                raise Unreadable(f"lusor-ai reported success, but not in a form that can be read: {done.out}")
+            return Reply(False, (done.err or done.out).strip(), done.ms, clear=False), {}, []
         ok = done.code == 0 and answer["success"] is True and bool(actions) and all(a.get("ok") for a in actions)
         notes = [str(x) for x in (answer.get("error"), *(a.get(k) for a in actions for k in ("error", "warning"))) if x]
-        return Reply(ok, "; ".join(dict.fromkeys(notes))[:500], done.ms), answer, actions
+        return Reply(ok, "; ".join(dict.fromkeys(notes)), done.ms, clear=ok or bool(notes)), answer, actions

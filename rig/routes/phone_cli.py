@@ -24,9 +24,10 @@ class PhoneCli(Route):
         if self.mode == "daemon-dex" and not (self.dex and self.dex.is_file()):
             return "needs --helper-dex with the path to Lusor's classes.dex, which the npm package does not include"
         if self.mode == "direct":
-            if self.phone.serial.startswith("emulator-") or ":" in self.phone.serial:
+            usb = self.phone.usb_phones()
+            if self.phone.serial not in usb:
                 return "Direct ADB is tested over USB only"
-            if self.phone.usb_count() > 1:
+            if len(usb) > 1:
                 return "more than one phone is on USB, and Direct ADB might use the wrong one"
             if self.android_dir.is_dir() and self.android_dir.stat().st_mode & 0o777 != 0o700:
                 return "Direct ADB needs ~/.android at mode 700 (chmod 700 ~/.android)"
@@ -44,7 +45,7 @@ class PhoneCli(Route):
         self.folder = Path(tempfile.mkdtemp(prefix="didit-"))  # mode 0700, which the daemon requires
         done = self._call(["daemon", "start", "--daemon-sock", self._sock(), "--idle-secs", "120"])
         if done.code != 0:
-            raise Unreadable(f"the daemon did not start: {(done.err or done.out).strip()[:300]}")
+            raise Unreadable(f"the daemon did not start: {(done.err or done.out).strip()}")
 
     def stop(self) -> None:
         if self.folder is None:
@@ -100,14 +101,15 @@ class PhoneCli(Route):
             else:
                 done = self._call([*where, "--json", *args])
         except subprocess.TimeoutExpired:
-            return Reply(False, f"no answer after {TIMEOUT} s", TIMEOUT * 1000), {}
+            return Reply(False, f"no answer after {TIMEOUT} s", TIMEOUT * 1000, clear=False), {}
         try:
             answer = json.loads(done.out)
         except ValueError:
             answer = None
         if not isinstance(answer, dict) or "ok" not in answer:
             if done.code == 0:
-                raise Unreadable(f"phone-cli reported success, but not in a form that can be read: {done.out[:200]}")
-            return Reply(False, (done.err or done.out).strip()[:500], done.ms), {}
+                raise Unreadable(f"phone-cli reported success, but not in a form that can be read: {done.out}")
+            return Reply(False, (done.err or done.out).strip(), done.ms, clear=False), {}
         notes = [str(answer[k]) for k in ("error", "warning") if answer.get(k)]
-        return Reply(done.code == 0 and answer["ok"] is True, "; ".join(notes)[:500], done.ms), answer
+        return Reply(done.code == 0 and answer["ok"] is True, "; ".join(notes), done.ms,
+                     clear=done.code == 0 or answer["ok"] is not True), answer

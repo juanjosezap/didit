@@ -1,3 +1,4 @@
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -6,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from fakes import FakePhone, HonestRoute, LyingRoute
 from rig.cases import CASES, LONG
 from rig.phone import RigError
-from rig.routes.base import Unreadable
+from rig.routes.base import Reply, Unreadable
 from rig.runner import run_all
 from rig.verdict import Received, as_expected
 
@@ -80,6 +81,40 @@ class RunnerTest(unittest.TestCase):
                 raise Unreadable("FAKE123 printed something else")
         _, rows = run(Garbled, cases=[c for c in CASES if c.name == "plain"])
         self.assertEqual([(r.verdict, r.note) for r in rows], [("skipped", "<serial> printed something else")])
+
+    def test_a_hang_or_crash_is_not_a_refusal(self):
+        class Hangs(HonestRoute):
+            def tap_text(self, label):
+                return Reply(False, "no answer after 90 s", clear=False)
+        _, rows = run(Hangs, cases=[c for c in CASES if c.name == "covered"])
+        self.assertEqual([r.verdict for r in rows], ["failed"])
+
+    def test_losing_the_front_window_is_not_blamed_on_the_tool(self):
+        class CallComesIn(LyingRoute):
+            def type_text(self, text):
+                self.phone.front = False
+                return Reply(True)
+        _, rows = run(CallComesIn, cases=[c for c in CASES if c.name == "plain"])
+        self.assertEqual(rows[0].verdict, "skipped")
+        self.assertIn("in front", rows[0].note)
+
+    def test_a_hang_or_missing_program_at_the_start_costs_only_that_route(self):
+        for problem in (subprocess.TimeoutExpired(["phone", "FAKE123"], 90), PermissionError(13, "Permission denied")):
+            class Stuck(HonestRoute):
+                def version(self):
+                    raise problem
+            with self.subTest(problem):
+                _, rows = run(Stuck)
+                self.assertEqual({r.verdict for r in rows}, {"skipped"})
+                self.assertTrue(rows[0].note)
+
+    def test_notes_are_redacted_before_they_are_cut(self):
+        class Wordy(HonestRoute):
+            def tap_text(self, label):
+                return Reply(False, "x" * 497 + "FAKE123" + "y" * 100)
+        _, rows = run(Wordy, cases=CASES[:1])
+        self.assertNotIn("FAK", rows[0].note)
+        self.assertLessEqual(len(rows[0].note), 500)
 
     def test_stop_runs_after_an_error(self):
         class Unplugged(HonestRoute):
