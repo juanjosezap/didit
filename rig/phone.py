@@ -84,12 +84,16 @@ class Phone:
 
     def cleanup(self) -> list[str]:
         """Removes everything the run put on the phone. Returns what could not be confirmed."""
+        def remove_app():
+            if f"package:{PACKAGE}" in self.shell("pm", "list", "packages", PACKAGE).split():
+                self.adb("uninstall", PACKAGE)
+
         def remove_files():
             new = self._tool_files() - self.files_before if self.files_before is not None else set()
             self.shell("rm", "-f", HELPER_FILE, *sorted(f"{SHARED}/{f}" for f in new))
 
         warnings = []
-        for what, step in ((f"the test app ({PACKAGE})", lambda: self.adb("uninstall", PACKAGE)),
+        for what, step in ((f"the test app ({PACKAGE})", remove_app),
                            (f"the tools' helper files (in {SHARED})", remove_files)):
             try:
                 step()

@@ -77,6 +77,8 @@ def execute(phone, routes, cases, repeat: int, apk: Path, folder: Path, command:
     """Runs and reports. The phone is always cleaned, and only a finished run is written down."""
     problem = None
     try:
+        print("Installing the test app. If Play Protect asks a question on the phone, answer it "
+              "(\"Don't send\" works).", flush=True)
         phone.install(apk)
         info = phone.info()
         rows = run_all(phone, routes, cases, repeat, _progress)

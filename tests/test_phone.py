@@ -120,7 +120,7 @@ class PhoneTest(unittest.TestCase):
         self.assertEqual(p.redact(f"{SERIAL} fake123 {Path.home()}/x"), "<serial> <serial> ~/x")
 
     def test_cleanup_continues_after_one_step_fails(self):
-        adb = FakeAdb(uninstall=subprocess.TimeoutExpired("adb", 30))
+        adb = FakeAdb(uninstall=subprocess.TimeoutExpired("adb", 30), pm_list="package:dev.didit")
         self.assertEqual(len(phone(adb).cleanup()), 1)
         self.assertTrue(any("lusor-android-engine.dex" in c for c in adb.calls))
 
@@ -143,6 +143,9 @@ class PhoneTest(unittest.TestCase):
         self.assertIn("lusor-clip-1.dex", removed)
         for kept in ("lusor-old.dex", "mine.txt", "new.txt"):
             self.assertNotIn(kept, removed)
+
+    def test_cleanup_is_quiet_when_the_app_was_never_installed(self):
+        self.assertEqual(phone(FakeAdb(uninstall=1, pm_list="")).cleanup(), [])
 
     def test_usb_count_ignores_emulators_and_wifi(self):
         out = "List of devices attached\nFAKE123 device usb:1-2 model:A\nemulator-5554 device model:B\n1.2.3.4:5555 device model:C\nFAKE9 unauthorized usb:1-3\n"

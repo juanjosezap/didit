@@ -35,6 +35,7 @@ class RunTest(unittest.TestCase):
         self.assertEqual((code, len(list(self.folder.iterdir()))), (0, 2))
         self.assertTrue(phone.cleaned)
         self.assertIn("Report:", out)
+        self.assertIn("Play Protect", out)  # it can block the install until someone answers
 
     def test_interrupt_cleans_up_and_writes_nothing(self):
         for problem in (KeyboardInterrupt(), RigError("phone went away"), ZeroDivisionError()):
