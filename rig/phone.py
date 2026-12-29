@@ -72,12 +72,16 @@ class Phone:
         # Incremental mode made Android restart on a Samsung, so it is always off.
         self.adb("install", "--no-incremental", str(apk), timeout=180)
 
-    def cleanup(self) -> None:
-        for step in (lambda: self.adb("uninstall", PACKAGE), lambda: self.shell("rm", "-f", HELPER_FILE)):
+    def cleanup(self) -> list[str]:
+        """Removes everything the run put on the phone. Returns what could not be confirmed."""
+        warnings = []
+        for what, step in ((f"the test app ({PACKAGE})", lambda: self.adb("uninstall", PACKAGE)),
+                           (f"the helper file ({HELPER_FILE})", lambda: self.shell("rm", "-f", HELPER_FILE))):
             try:
                 step()
-            except RigError:
-                pass
+            except RigError as e:
+                warnings.append(f"Could not confirm that {what} was removed from the phone: {e}")
+        return warnings
 
     def require_front(self) -> None:
         if not self._in_front():

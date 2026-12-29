@@ -4,8 +4,21 @@ from rig.verdict import Received
 
 
 class FakePhone:
+    serial = "FAKE123"
+
     def __init__(self):
+        self.cleaned = False
         self.reset()
+
+    def install(self, apk):
+        pass
+
+    def cleanup(self):
+        self.cleaned = True
+        return []
+
+    def info(self):
+        return {"model": "Fake One", "android": "16"}
 
     def reset(self):
         self.got, self.moved = Received(), False

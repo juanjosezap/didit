@@ -121,7 +121,7 @@ class PhoneTest(unittest.TestCase):
 
     def test_cleanup_continues_after_one_step_fails(self):
         adb = FakeAdb(uninstall=subprocess.TimeoutExpired("adb", 30))
-        phone(adb).cleanup()
+        self.assertEqual(len(phone(adb).cleanup()), 1)
         self.assertTrue(any("lusor-android-engine.dex" in c for c in adb.calls))
 
     def test_install_never_uses_incremental_mode(self):
