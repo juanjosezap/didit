@@ -13,7 +13,8 @@ from rig.verdict import Received
 
 PACKAGE = "dev.didit"
 ACTIVITY = f"{PACKAGE}/.Main"
-HELPER_FILE = "/data/local/tmp/lusor-android-engine.dex"
+SHARED = "/data/local/tmp"
+HELPER_FILE = f"{SHARED}/lusor-android-engine.dex"
 
 
 class RigError(Exception):
@@ -47,6 +48,7 @@ class Phone:
     def __init__(self, serial: str, run=subprocess.run, sleep=time.sleep, clock=time.monotonic):
         self.serial, self.run, self.sleep, self.clock = serial, run, sleep, clock
         self.run_id = ""
+        self.files_before: set[str] | None = None
 
     def adb(self, *args: str, timeout: float = 30) -> str:
         try:
@@ -64,7 +66,11 @@ class Phone:
         # adb joins its arguments into one line for the phone's shell, so quote for that shell.
         return self.adb("shell", " ".join(shlex.quote(a) for a in args), **kw)
 
+    def _tool_files(self) -> set[str]:
+        return {f for f in self.shell("ls", SHARED).split() if re.fullmatch(r"lusor-[\w.-]+", f)}
+
     def install(self, apk: Path) -> None:
+        self.files_before = self._tool_files()
         try:
             self.adb("uninstall", PACKAGE)  # a copy signed with another key would block the install
         except RigError:
@@ -78,9 +84,13 @@ class Phone:
 
     def cleanup(self) -> list[str]:
         """Removes everything the run put on the phone. Returns what could not be confirmed."""
+        def remove_files():
+            new = self._tool_files() - self.files_before if self.files_before is not None else set()
+            self.shell("rm", "-f", HELPER_FILE, *sorted(f"{SHARED}/{f}" for f in new))
+
         warnings = []
         for what, step in ((f"the test app ({PACKAGE})", lambda: self.adb("uninstall", PACKAGE)),
-                           (f"the helper file ({HELPER_FILE})", lambda: self.shell("rm", "-f", HELPER_FILE))):
+                           (f"the tools' helper files (in {SHARED})", remove_files)):
             try:
                 step()
             except RigError as e:

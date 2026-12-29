@@ -30,6 +30,11 @@ class CompareTest(unittest.TestCase):
         self.assertIn("Only in the first", out)
         self.assertIn("Only in the second", out)
 
+    def test_a_long_list_is_only_counted(self):
+        many = [rows(f"case {i}", "pass") for i in range(9)]
+        out = compare(saved(*many), saved(rows("case 0", "pass")))
+        self.assertIn("Only in the first: 8 results", out)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -34,5 +34,5 @@ def compare(old: dict, new: dict) -> str:
     out.append(f"Same in both: {len(both) - len(changes)} of {len(both)}.")
     for title, mine, other in (("Only in the first", a, b), ("Only in the second", b, a)):
         if only := [f"{route} / {case}" for route, case in mine if (route, case) not in other]:
-            out.append(f"{title}: {'; '.join(only)}")
+            out.append(f"{title}: {'; '.join(only) if len(only) <= 6 else f'{len(only)} results'}")
     return "\n".join(out)

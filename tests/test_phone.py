@@ -134,6 +134,16 @@ class PhoneTest(unittest.TestCase):
         with self.assertRaisesRegex(RigError, "Play Protect"):
             phone(adb).install(Path("a.apk"))
 
+    def test_cleanup_removes_files_the_tools_left_but_not_older_ones(self):
+        adb = FakeAdb(**{"ls /data/local/tmp": ["lusor-old.dex\nmine.txt\n", "lusor-old.dex\nmine.txt\nlusor-clip-1.dex\nnew.txt\n"]})
+        p = phone(adb)
+        p.install(Path("a.apk"))
+        p.cleanup()
+        removed = " ".join(c for c in adb.calls if "rm -f" in c)
+        self.assertIn("lusor-clip-1.dex", removed)
+        for kept in ("lusor-old.dex", "mine.txt", "new.txt"):
+            self.assertNotIn(kept, removed)
+
     def test_usb_count_ignores_emulators_and_wifi(self):
         out = "List of devices attached\nFAKE123 device usb:1-2 model:A\nemulator-5554 device model:B\n1.2.3.4:5555 device model:C\nFAKE9 unauthorized usb:1-3\n"
         self.assertEqual(phone(FakeAdb(devices=out)).usb_count(), 2)
