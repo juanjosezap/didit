@@ -129,6 +129,11 @@ class PhoneTest(unittest.TestCase):
         phone(adb).install(Path("a.apk"))
         self.assertTrue(any("install --no-incremental" in c for c in adb.calls))
 
+    def test_blocked_install_points_at_the_phone(self):
+        adb = FakeAdb(install=subprocess.TimeoutExpired("adb", 180))
+        with self.assertRaisesRegex(RigError, "Play Protect"):
+            phone(adb).install(Path("a.apk"))
+
     def test_usb_count_ignores_emulators_and_wifi(self):
         out = "List of devices attached\nFAKE123 device usb:1-2 model:A\nemulator-5554 device model:B\n1.2.3.4:5555 device model:C\nFAKE9 unauthorized usb:1-3\n"
         self.assertEqual(phone(FakeAdb(devices=out)).usb_count(), 2)

@@ -55,6 +55,8 @@ CASES = [
     _type("emoji", "ok 👍🏽 done"),
     _type("lines", "line1\nline2"),
     _type("tab", "a\tb"),
-    _type("500 characters", LONG[:500]),
-    _type("1,199 characters", LONG, control="500 characters"),
+    _type("300 characters", LONG[:300]),
+    # Android drops keys that wait about 10 s, so 500 is near the edge on some phones.
+    _type("500 characters", LONG[:500], control="300 characters"),
+    _type("1,199 characters", LONG, control="300 characters"),
 ]

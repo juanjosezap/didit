@@ -56,7 +56,7 @@ class RunTest(unittest.TestCase):
 
 class ArgumentsTest(unittest.TestCase):
     def test_choosing_a_case_brings_its_controls(self):
-        self.assertEqual([c.name for c in cli.pick_cases("1,199 characters")], ["plain", "500 characters", "1,199 characters"])
+        self.assertEqual([c.name for c in cli.pick_cases("1,199 characters")], ["plain", "300 characters", "1,199 characters"])
         self.assertEqual([c.name for c in cli.pick_cases("tab,covered")], ["tap", "covered", "plain", "tab"])
 
     def test_unknown_names_are_wrong_usage(self):

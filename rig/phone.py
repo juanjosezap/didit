@@ -70,7 +70,11 @@ class Phone:
         except RigError:
             pass
         # Incremental mode made Android restart on a Samsung, so it is always off.
-        self.adb("install", "--no-incremental", str(apk), timeout=180)
+        try:
+            self.adb("install", "--no-incremental", str(apk), timeout=180)
+        except RigError as e:
+            raise RigError(f"The test app could not be installed: {e} If the phone shows a question from "
+                           "Play Protect, answer it (\"Don't send\" works) and run again.") from None
 
     def cleanup(self) -> list[str]:
         """Removes everything the run put on the phone. Returns what could not be confirmed."""
