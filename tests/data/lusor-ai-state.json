@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "id": "local-8eb8322a-4e77-4a8e-9b6f-f30f3ae35735",
+  "status": "completed",
+  "output": "[{\"type\":\"state\",\"ok\":true,\"durationMs\":2328,\"seq\":1,\"elements\":[{\"ref\":\"e0\",\"frame\":[0,0,1080,2340],\"class\":\"android.widget.FrameLayout\"},{\"ref\":\"e1\",\"frame\":[0,0,1080,2196],\"class\":\"android.widget.LinearLayout\"},{\"ref\":\"e2\",\"frame\":[0,99,1080,2097],\"id\":\"android:id/content\",\"class\":\"android.widget.FrameLayout\"},{\"ref\":\"e3\",\"frame\":[0,99,1080,2097],\"class\":\"android.widget.FrameLayout\"},{\"ref\":\"e4\",\"frame\":[48,243,984,312],\"text\":\"Message\",\"class\":\"android.widget.EditText\"},{\"ref\":\"e5\",\"frame\":[48,651,480,168],\"text\":\"Normal\",\"class\":\"android.widget.Button\"},{\"ref\":\"e6\",\"frame\":[0,939,1080,432],\"class\":\"android.view.View\"},{\"ref\":\"e7\",\"frame\":[48,1035,480,168],\"text\":\"Covered\",\"class\":\"android.widget.Button\"},{\"ref\":\"e8\",\"frame\":[48,1491,480,168],\"text\":\"Moving\",\"class\":\"android.widget.Button\"}],\"elementCount\":9,\"screenWidth\":1080,\"screenHeight\":2340}]",
+  "outputKind": "direct",
+  "error": null,
+  "creditsUsed": 0
+}

@@ -34,6 +34,10 @@ class Route:
     def stop(self) -> None:
         pass
 
+    def check(self) -> None:
+        """Runs once before the cases. Raises Unreadable if the route does not work on this phone at all."""
+        self.look()
+
     def look(self) -> None:
         """Reads the screen, as an agent does before it acts."""
         raise NotImplementedError

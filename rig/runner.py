@@ -38,6 +38,8 @@ def run_all(phone, routes, cases, repeat: int, on_row: Callable[[Row], None]) ->
                 try:
                     version = route.version()
                     route.start()
+                    phone.reset()
+                    route.check()
                 except Unreadable as e:
                     reason = str(e)
             if reason is not None:

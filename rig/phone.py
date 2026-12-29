@@ -139,6 +139,17 @@ class Phone:
                 last, since = got, self.clock()
         return last
 
+    def release_adb(self) -> None:
+        """Direct ADB can only use the phone while no adb server holds it."""
+        self.adb("kill-server")
+
+    def reclaim_adb(self) -> None:
+        self.adb("start-server")
+        self.adb("wait-for-device", timeout=30)
+
+    def helper_present(self) -> bool:
+        return "yes" in self.adb("shell", f"[ -f {HELPER_FILE} ] && echo yes || echo no")
+
     def info(self) -> dict:
         def prop(name):
             return self.shell("getprop", name).strip()

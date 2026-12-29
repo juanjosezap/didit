@@ -67,6 +67,13 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual({(r.verdict, r.note) for r in rows}, {("skipped", "the daemon did not start")})
         self.assertTrue(route.stopped)
 
+    def test_route_that_cannot_read_the_screen_is_skipped_with_reason(self):
+        class Blind(HonestRoute):
+            def look(self):
+                raise Unreadable("no USB access")
+        _, rows = run(Blind)
+        self.assertEqual({(r.verdict, r.note) for r in rows}, {("skipped", "no USB access")})
+
     def test_unreadable_answer_is_skipped_not_judged(self):
         class Garbled(HonestRoute):
             def type_text(self, text):
