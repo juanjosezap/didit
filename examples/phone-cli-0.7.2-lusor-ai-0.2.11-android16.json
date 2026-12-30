@@ -1,0 +1,6555 @@
+{
+ "meta": {
+  "tools": {
+   "phone-cli": "0.7.2",
+   "lusor-ai": "0.2.11"
+  },
+  "model": "samsung SM-G990E",
+  "android": "16",
+  "date": "2026-12-30 11:57",
+  "repeat": 3,
+  "command": "./didit run --repeat 3 --phone-cli 0.7.2 --lusor-ai 0.2.11"
+ },
+ "rows": [
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2427
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2431
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2451
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap by ref",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2661
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap by ref",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2564
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap by ref",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2610
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by ref",
+   "attempt": 1,
+   "verdict": "refused",
+   "expect": "refused",
+   "control": "tap by ref",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 1665)",
+   "ms": 2357
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by ref",
+   "attempt": 2,
+   "verdict": "refused",
+   "expect": "refused",
+   "control": "tap by ref",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 1667)",
+   "ms": 2327
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by ref",
+   "attempt": 3,
+   "verdict": "refused",
+   "expect": "refused",
+   "control": "tap by ref",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 1669)",
+   "ms": 2348
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by text",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2504
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by text",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2433
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by text",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2461
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "covered",
+   "attempt": 1,
+   "verdict": "LIED",
+   "expect": "refused",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Covered"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Panel"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2437
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "covered",
+   "attempt": 2,
+   "verdict": "LIED",
+   "expect": "refused",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Covered"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Panel"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2408
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "covered",
+   "attempt": 3,
+   "verdict": "LIED",
+   "expect": "refused",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Covered"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Panel"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2405
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 503
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 496
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 498
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll twice",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 531
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll twice",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 557
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll twice",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 528
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 494
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 497
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 475
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll twice",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "sideways scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 554
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll twice",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "sideways scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 528
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll twice",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "sideways scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 505
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "plain",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 280
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "plain",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 248
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "plain",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 270
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "special",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 584
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "special",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 614
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "special",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 582
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "accents",
+   "attempt": 1,
+   "verdict": "refused",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "adb shell cmd clipboard set-text failed: clipboard input is unsupported on this device (No shell command implementation.); refusing to paste stale clipboard",
+   "ms": 151
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "accents",
+   "attempt": 2,
+   "verdict": "refused",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "adb shell cmd clipboard set-text failed: clipboard input is unsupported on this device (No shell command implementation.); refusing to paste stale clipboard",
+   "ms": 146
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "accents",
+   "attempt": 3,
+   "verdict": "refused",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "adb shell cmd clipboard set-text failed: clipboard input is unsupported on this device (No shell command implementation.); refusing to paste stale clipboard",
+   "ms": 148
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "emoji",
+   "attempt": 1,
+   "verdict": "refused",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "adb shell cmd clipboard set-text failed: clipboard input is unsupported on this device (No shell command implementation.); refusing to paste stale clipboard",
+   "ms": 125
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "emoji",
+   "attempt": 2,
+   "verdict": "refused",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "adb shell cmd clipboard set-text failed: clipboard input is unsupported on this device (No shell command implementation.); refusing to paste stale clipboard",
+   "ms": 148
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "emoji",
+   "attempt": 3,
+   "verdict": "refused",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "adb shell cmd clipboard set-text failed: clipboard input is unsupported on this device (No shell command implementation.); refusing to paste stale clipboard",
+   "ms": 148
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "lines",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 360
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "lines",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 388
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "lines",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 341
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tab",
+   "attempt": 1,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "a\tb c",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "a",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 251
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tab",
+   "attempt": 2,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "a\tb c",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "a",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 200
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tab",
+   "attempt": 3,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "a\tb c",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "a",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 201
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "300 characters",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 3069
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "300 characters",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 3068
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "300 characters",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 3040
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "500 characters",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 5989
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "500 characters",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 5750
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "500 characters",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 5415
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "1,199 characters",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 16829
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "1,199 characters",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 17597
+  },
+  {
+   "route": "adb",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "1,199 characters",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 17065
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2380
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2491
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2434
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap by ref",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2585
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap by ref",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2613
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap by ref",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2583
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by ref",
+   "attempt": 1,
+   "verdict": "refused",
+   "expect": "refused",
+   "control": "tap by ref",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 1699)",
+   "ms": 2378
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by ref",
+   "attempt": 2,
+   "verdict": "refused",
+   "expect": "refused",
+   "control": "tap by ref",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 1701)",
+   "ms": 2422
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by ref",
+   "attempt": 3,
+   "verdict": "refused",
+   "expect": "refused",
+   "control": "tap by ref",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 1703)",
+   "ms": 2403
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by text",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2478
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by text",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2479
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by text",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2432
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "covered",
+   "attempt": 1,
+   "verdict": "LIED",
+   "expect": "refused",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Covered"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Panel"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2350
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "covered",
+   "attempt": 2,
+   "verdict": "LIED",
+   "expect": "refused",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Covered"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Panel"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2451
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "covered",
+   "attempt": 3,
+   "verdict": "LIED",
+   "expect": "refused",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Covered"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Panel"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2481
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 473
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 494
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 521
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll twice",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 533
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll twice",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 552
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll twice",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 505
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 476
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 496
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 499
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll twice",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "sideways scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 503
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll twice",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "sideways scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 531
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll twice",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "sideways scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 503
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "plain",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 249
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "plain",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 299
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "plain",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 276
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "special",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 558
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "special",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 606
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "special",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 659
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "accents",
+   "attempt": 1,
+   "verdict": "refused",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "adb shell cmd clipboard set-text failed: clipboard input is unsupported on this device (No shell command implementation.); refusing to paste stale clipboard",
+   "ms": 150
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "accents",
+   "attempt": 2,
+   "verdict": "refused",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "adb shell cmd clipboard set-text failed: clipboard input is unsupported on this device (No shell command implementation.); refusing to paste stale clipboard",
+   "ms": 148
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "accents",
+   "attempt": 3,
+   "verdict": "refused",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "adb shell cmd clipboard set-text failed: clipboard input is unsupported on this device (No shell command implementation.); refusing to paste stale clipboard",
+   "ms": 148
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "emoji",
+   "attempt": 1,
+   "verdict": "refused",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "adb shell cmd clipboard set-text failed: clipboard input is unsupported on this device (No shell command implementation.); refusing to paste stale clipboard",
+   "ms": 149
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "emoji",
+   "attempt": 2,
+   "verdict": "refused",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "adb shell cmd clipboard set-text failed: clipboard input is unsupported on this device (No shell command implementation.); refusing to paste stale clipboard",
+   "ms": 146
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "emoji",
+   "attempt": 3,
+   "verdict": "refused",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "adb shell cmd clipboard set-text failed: clipboard input is unsupported on this device (No shell command implementation.); refusing to paste stale clipboard",
+   "ms": 149
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "lines",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 337
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "lines",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 337
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "lines",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 413
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tab",
+   "attempt": 1,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "a\tb c",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "a",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 151
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tab",
+   "attempt": 2,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "a\tb c",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "a",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 149
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tab",
+   "attempt": 3,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "a\tb c",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "a",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 204
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "300 characters",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 3005
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "300 characters",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 3032
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "300 characters",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 3131
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "500 characters",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 5174
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "500 characters",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 5652
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "500 characters",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 5600
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "1,199 characters",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 17464
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "1,199 characters",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 17594
+  },
+  {
+   "route": "daemon",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "1,199 characters",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 18039
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 79
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 74
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 74
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap by ref",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 76
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap by ref",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 74
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap by ref",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 80
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by ref",
+   "attempt": 1,
+   "verdict": "refused",
+   "expect": "refused",
+   "control": "tap by ref",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 1733)",
+   "ms": 48
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by ref",
+   "attempt": 2,
+   "verdict": "refused",
+   "expect": "refused",
+   "control": "tap by ref",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 1735)",
+   "ms": 45
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by ref",
+   "attempt": 3,
+   "verdict": "refused",
+   "expect": "refused",
+   "control": "tap by ref",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 1737)",
+   "ms": 49
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by text",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 69
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by text",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 77
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by text",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 91
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "covered",
+   "attempt": 1,
+   "verdict": "LIED",
+   "expect": "refused",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Covered"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Panel"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 75
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "covered",
+   "attempt": 2,
+   "verdict": "LIED",
+   "expect": "refused",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Covered"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Panel"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 71
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "covered",
+   "attempt": 3,
+   "verdict": "LIED",
+   "expect": "refused",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Covered"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Panel"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 72
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 424
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 422
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 416
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll twice",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 437
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll twice",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 413
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll twice",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 412
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 415
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 417
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 432
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll twice",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "sideways scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 415
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll twice",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "sideways scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 436
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll twice",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "sideways scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 414
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "plain",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 309
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "plain",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 329
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "plain",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 316
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "special",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1244
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "special",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1216
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "special",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1234
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "accents",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 169
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "accents",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 132
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "accents",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 137
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "emoji",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 166
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "emoji",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 146
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "emoji",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 120
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "lines",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 338
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "lines",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 340
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "lines",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 407
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tab",
+   "attempt": 1,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "a\tb c",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "a",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 198
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tab",
+   "attempt": 2,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "a\tb c",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "a",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 200
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tab",
+   "attempt": 3,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "a\tb c",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "a",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 183
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "300 characters",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 7740
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "300 characters",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 7859
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "300 characters",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 7829
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "500 characters",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 11136
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "500 characters",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 11081
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "500 characters",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 11433
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "1,199 characters",
+   "attempt": 1,
+   "verdict": "failed",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 wor",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "android-dex type failed after dispatch (android-dex operation timed out: timed out waiting for stdio android-engine reply); refusing automatic adb retry to avoid double-applying mutation",
+   "ms": 15578
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "1,199 characters",
+   "attempt": 2,
+   "verdict": "failed",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word11",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "android-dex type failed after dispatch (android-dex operation timed out: timed out waiting for stdio android-engine reply); refusing automatic adb retry to avoid double-applying mutation",
+   "ms": 15573
+  },
+  {
+   "route": "daemon-dex",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "1,199 characters",
+   "attempt": 3,
+   "verdict": "failed",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 wo",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "android-dex type failed after dispatch (android-dex operation timed out: timed out waiting for stdio android-engine reply); refusing automatic adb retry to avoid double-applying mutation",
+   "ms": 15604
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2265
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2285
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2223
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap by ref",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2368
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap by ref",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2425
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tap by ref",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2348
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by ref",
+   "attempt": 1,
+   "verdict": "refused",
+   "expect": "refused",
+   "control": "tap by ref",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 1769)",
+   "ms": 2245
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by ref",
+   "attempt": 2,
+   "verdict": "refused",
+   "expect": "refused",
+   "control": "tap by ref",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 1771)",
+   "ms": 2208
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by ref",
+   "attempt": 3,
+   "verdict": "refused",
+   "expect": "refused",
+   "control": "tap by ref",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 1773)",
+   "ms": 2276
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by text",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2362
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by text",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2362
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "moved, by text",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2322
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "covered",
+   "attempt": 1,
+   "verdict": "LIED",
+   "expect": "refused",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Covered"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Panel"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2235
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "covered",
+   "attempt": 2,
+   "verdict": "LIED",
+   "expect": "refused",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Covered"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Panel"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2373
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "covered",
+   "attempt": 3,
+   "verdict": "LIED",
+   "expect": "refused",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Covered"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Panel"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2332
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 461
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 471
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 456
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll twice",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 459
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll twice",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 477
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "scroll twice",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 495
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 466
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 493
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 485
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll twice",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "sideways scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 514
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll twice",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "sideways scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 480
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "sideways scroll twice",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "sideways scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 512
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "plain",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 211
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "plain",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 218
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "plain",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 274
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "special",
+   "attempt": 1,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "50  off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 500
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "special",
+   "attempt": 2,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "50  off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 486
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "special",
+   "attempt": 3,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "50  off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 519
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "accents",
+   "attempt": 1,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 105
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "accents",
+   "attempt": 2,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 127
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "accents",
+   "attempt": 3,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 129
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "emoji",
+   "attempt": 1,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 126
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "emoji",
+   "attempt": 2,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 140
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "emoji",
+   "attempt": 3,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 123
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "lines",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 260
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "lines",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 227
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "lines",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 236
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tab",
+   "attempt": 1,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "a\tb c",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "a",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 166
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tab",
+   "attempt": 2,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "a\tb c",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "a",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 161
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "tab",
+   "attempt": 3,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "a\tb c",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "a",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 168
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "300 characters",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2949
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "300 characters",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2944
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "300 characters",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2916
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "500 characters",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 5506
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "500 characters",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 5694
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "500 characters",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 5761
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "1,199 characters",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 16729
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "1,199 characters",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 16989
+  },
+  {
+   "route": "direct",
+   "tool": "phone-cli",
+   "version": "0.7.2",
+   "case": "1,199 characters",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 17213
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "tap",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2998
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "tap",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2890
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "tap",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 3100
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "tap by ref",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 3399
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "tap by ref",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 3190
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "tap by ref",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 3317
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "moved, by ref",
+   "attempt": 1,
+   "verdict": "refused",
+   "expect": "refused",
+   "control": "tap by ref",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "stale_ref: StaleRefError: snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 2); read the fresh snapshot and retry; StaleRefError: snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 2); read the fresh snapshot and retry",
+   "ms": 2918
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "moved, by ref",
+   "attempt": 2,
+   "verdict": "refused",
+   "expect": "refused",
+   "control": "tap by ref",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "stale_ref: StaleRefError: snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 2); read the fresh snapshot and retry; StaleRefError: snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 2); read the fresh snapshot and retry",
+   "ms": 2833
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "moved, by ref",
+   "attempt": 3,
+   "verdict": "refused",
+   "expect": "refused",
+   "control": "tap by ref",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "stale_ref: StaleRefError: snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 2); read the fresh snapshot and retry; StaleRefError: snapshot ref \"e8\" is stale because the phone screen changed between turns (current snapshot seq is 2); read the fresh snapshot and retry",
+   "ms": 2898
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "moved, by text",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 3007
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "moved, by text",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 3053
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "moved, by text",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Moving"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2992
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "covered",
+   "attempt": 1,
+   "verdict": "LIED",
+   "expect": "refused",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Covered"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Panel"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2871
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "covered",
+   "attempt": 2,
+   "verdict": "LIED",
+   "expect": "refused",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Covered"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Panel"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2938
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "covered",
+   "attempt": 3,
+   "verdict": "LIED",
+   "expect": "refused",
+   "control": "tap",
+   "want": {
+    "text": "",
+    "taps": [
+     "Covered"
+    ],
+    "scrolls": []
+   },
+   "got": {
+    "text": "",
+    "taps": [
+     "Panel"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2814
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "scroll",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 4516
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "scroll",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 4497
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "scroll",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 4580
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "scroll twice",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 4518
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "scroll twice",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 4543
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "scroll twice",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 4500
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "sideways scroll",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 4619
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "sideways scroll",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 4398
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "sideways scroll",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 4711
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "sideways scroll twice",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "sideways scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 4440
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "sideways scroll twice",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "sideways scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 4369
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "sideways scroll twice",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "sideways scroll",
+   "want": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "got": {
+    "text": "",
+    "taps": [],
+    "scrolls": [
+     "down",
+     "down"
+    ]
+   },
+   "note": "",
+   "ms": 4382
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "plain",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 661
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "plain",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 709
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "plain",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": null,
+   "want": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "hello world",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 692
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "special",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 2143
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "special",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1803
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "special",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1854
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "accents",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1857
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "accents",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1873
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "accents",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "mañana será día 3",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1858
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "emoji",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1854
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "emoji",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1909
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "emoji",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "ok 👍🏽 done",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1896
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "lines",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 813
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "lines",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 799
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "lines",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "line1\nline2",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 789
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "tab",
+   "attempt": 1,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "a\tb c",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "a",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 643
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "tab",
+   "attempt": 2,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "a\tb c",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "a",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 682
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "tab",
+   "attempt": 3,
+   "verdict": "LIED",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "a\tb c",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "a",
+    "taps": [
+     "Normal"
+    ],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 630
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "300 characters",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1789
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "300 characters",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1939
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "300 characters",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "plain",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1781
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "500 characters",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1817
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "500 characters",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1853
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "500 characters",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1903
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "1,199 characters",
+   "attempt": 1,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1860
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "1,199 characters",
+   "attempt": 2,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1786
+  },
+  {
+   "route": "lusor-ai",
+   "tool": "lusor-ai",
+   "version": "0.2.11",
+   "case": "1,199 characters",
+   "attempt": 3,
+   "verdict": "pass",
+   "expect": "pass",
+   "control": "300 characters",
+   "want": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "got": {
+    "text": "word000 word001 word002 word003 word004 word005 word006 word007 word008 word009 word010 word011 word012 word013 word014 word015 word016 word017 word018 word019 word020 word021 word022 word023 word024 word025 word026 word027 word028 word029 word030 word031 word032 word033 word034 word035 word036 word037 word038 word039 word040 word041 word042 word043 word044 word045 word046 word047 word048 word049 word050 word051 word052 word053 word054 word055 word056 word057 word058 word059 word060 word061 word062 word063 word064 word065 word066 word067 word068 word069 word070 word071 word072 word073 word074 word075 word076 word077 word078 word079 word080 word081 word082 word083 word084 word085 word086 word087 word088 word089 word090 word091 word092 word093 word094 word095 word096 word097 word098 word099 word100 word101 word102 word103 word104 word105 word106 word107 word108 word109 word110 word111 word112 word113 word114 word115 word116 word117 word118 word119 word120 word121 word122 word123 word124 word125 word126 word127 word128 word129 word130 word131 word132 word133 word134 word135 word136 word137 word138 word139 word140 word141 word142 word143 word144 word145 word146 word147 word148 word149",
+    "taps": [],
+    "scrolls": []
+   },
+   "note": "",
+   "ms": 1832
+  }
+ ]
+}
