@@ -37,7 +37,7 @@ class RoutePhone(FakePhone):
     def usb_phones(self):
         return list(self.usb)
 
-    def helper_present(self):
+    def helper_running(self):
         return self.helper
 
 
@@ -152,6 +152,10 @@ class PhoneCliTest(unittest.TestCase):
             route, _, _ = phone_cli("daemon-dex", SNAPSHOT, dex=Path(dex.name), helper=False)
             with self.assertRaisesRegex(Unreadable, "helper"):
                 route.check()
+
+    def test_only_the_helper_route_depends_on_the_helper(self):
+        self.assertTrue(phone_cli("daemon", helper=False)[0].alive())
+        self.assertFalse(phone_cli("daemon-dex", helper=False)[0].alive())
 
     def test_daemon_is_stopped_on_the_same_private_socket(self):
         route, tool, _ = phone_cli("daemon")

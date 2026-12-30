@@ -30,6 +30,11 @@ class MarkdownTest(unittest.TestCase):
         right, missing = md.index("## Correctly refused"), md.index("## Missing features")
         self.assertTrue(right < md.index("- covered") < missing < md.index("- accents"))
 
+    def test_refusing_only_sometimes_is_not_a_missing_feature(self):
+        md = to_markdown(META, rows("tap", "refused", "pass"))
+        self.assertIn("## Refused only sometimes", md)
+        self.assertNotIn("## Missing features", md)
+
     def test_failed_control_marks_the_case_not_conclusive(self):
         md = to_markdown(META, rows("tap", "failed") + rows("moved", "LIED", control="tap"))
         self.assertIn("## Not conclusive", md)

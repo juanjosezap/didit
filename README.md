@@ -66,7 +66,7 @@ The sideways cases turn the screen for the test app only. Your phone's rotation 
 
 - `pass`: the tool said ok, and the app got the right thing.
 - `LIED`: the tool said ok, and the app got something else or nothing.
-- `refused`: the tool reported an error, and nothing reached the app. This is the right answer when a button has moved or is covered. Otherwise it is a missing feature.
+- `refused`: the tool reported an error, and nothing reached the app. This is the right answer when a button has moved or is covered. In other cases, a refusal every time means a missing feature.
 - `false alarm`: the tool reported an error, but the app got the right thing.
 - `failed`: the tool hung or crashed, or it reported an error and the app got something wrong.
 - `skipped`: not tested, with the reason.

@@ -59,8 +59,12 @@ class PhoneCli(Route):
 
     def check(self) -> None:
         self.look()
-        if self.mode == "daemon-dex" and not self.phone.helper_present():
+        if not self.alive():
             raise Unreadable("the helper did not start on the phone, so this would only repeat the daemon route")
+
+    def alive(self) -> bool:
+        # After an error, phone-cli drops the helper and quietly goes on with plain adb.
+        return self.mode != "daemon-dex" or self.phone.helper_running()
 
     def look(self) -> None:
         reply, self.screen = self._ask("snapshot")

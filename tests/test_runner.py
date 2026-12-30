@@ -48,6 +48,41 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual([r.case for r in rows if not as_expected(r.verdict, r.expect)], [])
         self.assertEqual({r.case for r in rows if r.verdict == "refused"}, {"moved, by ref", "covered"})
 
+    def test_a_route_that_lost_its_helper_is_started_again(self):
+        class LosesIt(HonestRoute):
+            log, up = [], False
+
+            def start(self):
+                self.log.append("start")
+                self.up = True
+
+            def alive(self):
+                return self.up
+
+            def type_text(self, text):
+                self.up = False
+                return Reply(False, "timed out")
+        _, rows = run(LosesIt, repeat=2, cases=[c for c in CASES if c.name == "plain"])
+        self.assertEqual([r.verdict for r in rows], ["refused", "refused"])
+        self.assertEqual(LosesIt.log, ["start", "start"])
+
+    def test_success_without_the_helper_is_not_credited_to_it(self):
+        class FallsBack(HonestRoute):
+            up = True
+
+            def start(self):
+                self.up = True
+
+            def alive(self):
+                return self.up
+
+            def type_text(self, text):
+                self.up = False
+                return super().type_text(text)
+        _, rows = run(FallsBack, cases=[c for c in CASES if c.name == "plain"])
+        self.assertEqual(rows[0].verdict, "skipped")
+        self.assertIn("another way", rows[0].note)
+
     def test_a_second_scroll_that_does_nothing_is_caught(self):
         class ScrollsOnce(HonestRoute):
             def scroll(self, direction):

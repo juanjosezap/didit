@@ -72,6 +72,7 @@ SECTIONS = [
     ("What works", ""),
     ("Correctly refused", "The right answer here was to refuse, and the tool did."),
     ("Missing features", "The tool said clearly that it could not do this. Nothing wrong reached the app."),
+    ("Refused only sometimes", "The tool refused, although the same action worked in another attempt."),
     ("Said ok, but was not", "The tool reported success, and the app got something else."),
     ("Other failures", "The tool hung or crashed, or it reported an error although something had reached the app."),
     ("Not conclusive", "An easier version of the same action also had problems, so this result proves little."),
@@ -93,7 +94,9 @@ def _section(groups: dict, key) -> str:
     if verdicts & {"failed", "false alarm"}:
         return "Other failures"
     if "refused" in verdicts:
-        return "Correctly refused" if rows[0].expect == "refused" else "Missing features"
+        if rows[0].expect == "refused":
+            return "Correctly refused"
+        return "Refused only sometimes" if "pass" in verdicts else "Missing features"
     return "Skipped"
 
 

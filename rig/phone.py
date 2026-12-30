@@ -15,6 +15,7 @@ PACKAGE = "dev.didit"
 ACTIVITY = f"{PACKAGE}/.Main"
 SHARED = "/data/local/tmp"
 HELPER_FILE = f"{SHARED}/lusor-android-engine.dex"
+HELPER_PROCESS = "com.lusor.agent.LocalMain"
 # Files Lusor's tools are known to leave: helpers, and Direct ADB's copy of the last screen.
 TOOL_FILES = f"{SHARED}/lusor-* /sdcard/window_dump.xml"
 
@@ -77,7 +78,7 @@ class Phone:
         hardware = self.shell("getprop", "ro.serialno").strip()  # differs from the adb name over Wi-Fi
         if len(hardware) >= 6 and hardware.lower() not in (self.serial.lower(), "unknown"):
             self.serials.append(hardware)
-        self.shell("rm", "-f", HELPER_FILE)  # an old one would look as if the helper had started
+        self.shell("rm", "-f", HELPER_FILE)
         self.files_before = self._tool_files()
         try:
             self.adb("uninstall", PACKAGE)  # a copy signed with another key would block the install
@@ -194,8 +195,8 @@ class Phone:
         self.adb("start-server")
         self.adb("wait-for-device", timeout=30)
 
-    def helper_present(self) -> bool:
-        return "yes" in self.adb("shell", f"[ -f {HELPER_FILE} ] && echo yes || echo no")
+    def helper_running(self) -> bool:
+        return HELPER_PROCESS in self.shell("ps", "-A", "-o", "ARGS")
 
     def info(self) -> dict:
         def prop(name):

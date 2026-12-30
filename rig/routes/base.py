@@ -39,6 +39,10 @@ class Route:
         """Runs once before the cases. Raises Unreadable if the route does not work on this phone at all."""
         self.look()
 
+    def alive(self) -> bool:
+        """False once the tool has stopped working in the way this route is about."""
+        return True
+
     def look(self) -> None:
         """Reads the screen, as an agent does before it acts."""
         raise NotImplementedError

@@ -55,8 +55,14 @@ def run_all(phone, routes, cases, repeat: int, on_row: Callable[[Row], None]) ->
                 for attempt in range(1, repeat + 1):
                     phone.reset()
                     try:
+                        if not route.alive():
+                            route.stop()
+                            route.start()
+                            route.check()
                         reply = case.act(route, phone)
-                    except Unreadable as e:
+                        if reply.ok and not route.alive():
+                            raise Unreadable(f"{route.tool} did this another way, so it says nothing about this route")
+                    except (Unreadable, subprocess.TimeoutExpired, OSError) as e:
                         add(route, version, case, attempt, "skipped", note=str(e))
                         continue
                     got = phone.settle(case.want)
