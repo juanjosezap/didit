@@ -69,6 +69,11 @@ class PhoneCliTest(unittest.TestCase):
         self.assertTrue(route.tap_text("Normal").ok)
         self.assertEqual(tool.calls[0], ["-d", "FAKE123", "--json", "tap", "--text", "Normal"])
 
+    def test_scroll(self):
+        route, tool, _ = phone_cli("adb")
+        self.assertTrue(route.scroll("down").ok)
+        self.assertEqual(tool.calls[0][-2:], ["scroll", "down"])
+
     def test_error_keeps_its_note(self):
         route, _, _ = phone_cli("adb", Finished(2, '{"ok":false,"error":"not found"}', "", 5))
         reply = route.tap_text("Nope")
@@ -181,6 +186,19 @@ class LusorAiTest(unittest.TestCase):
         reply = self.route(turn({"type": "tap", "ok": False, "error": "covered"}))[0].tap_text("Covered")
         self.assertFalse(reply.ok)
         self.assertIn("covered", reply.note)
+
+    def test_scroll_runs_as_a_script_in_the_session_that_read_the_screen(self):
+        done = json.dumps({"success": True, "id": "local-1", "output": None, "error": None})
+        failed = json.dumps({"success": False, "id": "local-1", "output": None, "error": "script: no"})
+        route, tool = self.route(turn({"type": "state", "ok": True, "seq": 1}), done, Finished(1, failed, "", 5))
+        with self.assertRaises(Unreadable):
+            route.scroll("down")
+        route.look()
+        self.assertTrue(route.scroll("down").ok)
+        self.assertEqual(tool.calls[1][1:3], ["--id", "local-1"])
+        self.assertEqual(tool.calls[1][-2:], ["--code", 'await phone.scroll("down")'])
+        reply = route.scroll("down")
+        self.assertEqual((reply.ok, reply.note, reply.clear), (False, "script: no", True))
 
     def test_failed_turn_keeps_its_error(self):
         reply = self.route(Finished(1, turn(success=False, error="stale_ref: moved"), "", 5))[0].tap_text("x")

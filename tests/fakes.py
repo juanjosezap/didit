@@ -28,6 +28,9 @@ class FakePhone:
     def move_button(self):
         self.moved = True
 
+    def open_list(self, sideways=False):
+        self.sideways = sideways
+
     def in_front(self):
         return self.front
 
@@ -62,7 +65,7 @@ class LyingRoute(FakeRoute):
     def tap_ref(self, label):
         return Reply(True)
 
-    tap_text = type_text = tap_ref
+    tap_text = type_text = scroll = tap_ref
 
 
 class HonestRoute(FakeRoute):
@@ -80,4 +83,8 @@ class HonestRoute(FakeRoute):
 
     def type_text(self, text):
         self.phone.got = Received(text=text)
+        return Reply(True)
+
+    def scroll(self, direction):
+        self.phone.got = Received(scrolls=(*self.phone.got.scrolls, direction))
         return Reply(True)

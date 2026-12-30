@@ -21,6 +21,12 @@ class VerdictTest(unittest.TestCase):
     def test_double_tap_is_not_a_pass(self):
         self.assertEqual(judge(True, A, Received(taps=("Moving", "Moving"))), "LIED")
 
+    def test_a_scroll_that_moved_nothing_or_went_the_wrong_way_is_not_a_pass(self):
+        want = Received(scrolls=("down", "down"))
+        self.assertEqual(judge(True, want, want), "pass")
+        for got in ((), ("down",), ("down", "up"), ("down", "down", "down")):
+            self.assertEqual(judge(True, want, Received(scrolls=got)), "LIED")
+
     def test_expected(self):
         self.assertTrue(as_expected("pass", "refused"))  # doing the right thing is always fine
         self.assertTrue(as_expected("refused", "refused"))

@@ -48,6 +48,23 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual([r.case for r in rows if not as_expected(r.verdict, r.expect)], [])
         self.assertEqual({r.case for r in rows if r.verdict == "refused"}, {"moved, by ref", "covered"})
 
+    def test_a_second_scroll_that_does_nothing_is_caught(self):
+        class ScrollsOnce(HonestRoute):
+            def scroll(self, direction):
+                return Reply(True) if self.phone.got.scrolls else super().scroll(direction)
+        _, rows = run(ScrollsOnce, cases=[c for c in CASES if "scroll" in c.name])
+        self.assertEqual({r.case: r.verdict for r in rows},
+                         {"scroll": "pass", "scroll twice": "LIED", "sideways scroll": "pass", "sideways scroll twice": "LIED"})
+
+    def test_a_scroll_that_fails_first_is_not_followed_by_another(self):
+        class Refuses(HonestRoute):
+            calls = 0
+            def scroll(self, direction):
+                self.calls += 1
+                return Reply(False, "cannot scroll")
+        route, rows = run(Refuses, cases=[c for c in CASES if c.name == "scroll twice"])
+        self.assertEqual((route.calls, rows[0].verdict, rows[0].note), (1, "refused", "cannot scroll"))
+
     def test_notes_are_redacted(self):
         _, rows = run(HonestRoute)
         self.assertIn("<serial>", next(r.note for r in rows if r.case == "covered"))

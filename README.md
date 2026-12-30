@@ -2,12 +2,12 @@
 
 Checks whether an Android phone really did what a phone tool for AI agents said it did.
 
-A tool can say "ok" because its command ran, even when the tap landed on another button or half the text was lost. An agent believes that "ok" and carries on. didit sends actions through a tool to a small test app, which records every tap and character it receives. Then it compares the two.
+A tool can say "ok" because its command ran, even when the tap landed on another button or half the text was lost. An agent believes that "ok" and carries on. didit sends actions through a tool to a small test app, which records every tap, scroll and character it receives. Then it compares the two.
 
 This is a real run on a Samsung SM-G990E with Android 16 and phone-cli 0.7.1 (progress lines left out):
 
 ```
-$ ./didit run --routes adb,daemon --cases "moved, by ref,moved, by text,1,199 characters"
+$ ./didit run --phone-cli 0.7.1 --routes adb,daemon --cases "moved, by ref,moved, by text,1,199 characters"
 
                   adb          daemon
 tap               pass 3/3     pass 3/3
@@ -19,7 +19,7 @@ plain             pass 3/3     pass 3/3
 1,199 characters  LIED 3/3     LIED 3/3
 ```
 
-Both problems were reported to Lusor, with fixes: [moved button](https://github.com/lusor-ai/phone-cli/issues/12) and [long text](https://github.com/lusor-ai/phone-cli/issues/13).
+Both problems were reported to Lusor, with fixes, and are gone in 0.7.2: [moved button](https://github.com/lusor-ai/phone-cli/issues/12) and [long text](https://github.com/lusor-ai/phone-cli/issues/13).
 
 This is an independent project, not made by Lusor. It tests two of their open tools, [phone-cli](https://github.com/lusor-ai/phone-cli) and [lusor-ai](https://github.com/lusor-ai/lusor).
 
@@ -38,7 +38,7 @@ You need Linux or macOS, Python 3.10 or newer, Node.js with npm, `adb`, and an A
 
        ./didit run
 
-A full run takes about 20 minutes. The report is saved in `reports/`, as Markdown to read and JSON to compare.
+A full run takes about 30 minutes. The report is saved in `reports/`, as Markdown to read and JSON to compare.
 
 **What it does to your phone:** it installs a test app called didit and removes it at the end, also after an error or Ctrl-C. Don't touch the phone during a run. It stops if another app is in front. Play Protect may ask to send the test app to Google, and the run waits until you answer. "Don't send" works.
 
@@ -56,7 +56,9 @@ It needs no account or API key, and didit itself sends nothing anywhere. Reports
     ./didit run --phone-cli 0.7.0
     ./didit compare reports/old.json reports/new.json
 
-The `daemon-dex` route needs Lusor's helper file, which is not in the npm package. Build it from their source and pass it with `--helper-dex`. Without it, that route is skipped.
+The `daemon-dex` route needs Lusor's helper file, `classes.dex`. Since 0.7.2, phone-cli downloads it when it first runs, to `~/.phone-cli/bin/<version>/<system>/android-engine/`. Pass its path with `--helper-dex`. Without it, that route is skipped.
+
+The sideways cases turn the screen for the test app only. Your phone's rotation setting stays as it is.
 
 ## Read the results
 
@@ -73,7 +75,7 @@ The `daemon-dex` route needs Lusor's helper file, which is not in the npm packag
 
 A case is one entry in `CASES` in `rig/cases.py`: a name, the action, and what the app should receive.
 
-A route is a subclass of `Route` in `rig/routes/`, with five short methods: `version`, `look`, `tap_ref`, `tap_text` and `type_text`. Add its name to `ROUTES` in `rig/cli.py` and create it in `run`.
+A route is a subclass of `Route` in `rig/routes/`, with six short methods: `version`, `look`, `tap_ref`, `tap_text`, `type_text` and `scroll`. Add its name to `ROUTES` in `rig/cli.py` and create it in `run`.
 
 Run the tests without a phone. They include a fake tool that always lies, which didit must catch:
 

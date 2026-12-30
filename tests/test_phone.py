@@ -49,8 +49,9 @@ def phone(adb):
     return Phone(SERIAL, run=adb, sleep=t.sleep, clock=t.clock)
 
 
-def record(run, text="", taps=(), moved=False):
-    return json.dumps({"run": run, "moved": moved, "text": text, "taps": list(taps)})
+def record(run, text="", taps=(), moved=False, scrolls=(), page="buttons", wide=False):
+    return json.dumps({"run": run, "moved": moved, "text": text, "taps": list(taps), "scrolls": list(scrolls),
+                       "page": page, "wide": wide})
 
 
 class ChooseDeviceTest(unittest.TestCase):
@@ -93,6 +94,24 @@ class PhoneTest(unittest.TestCase):
         p = phone(FakeAdb(dumpsys_window=FRONT, **{"state.json": record("old", "old text")}))
         with self.assertRaisesRegex(RigError, "did not start"):
             p.reset()
+
+    def test_scrolls_are_read(self):
+        p = phone(FakeAdb(**{"run-as": record("", scrolls=["down"])}))
+        self.assertEqual(p.received(), Received(scrolls=("down",)))
+
+    def test_list_is_used_only_once_the_screen_has_turned(self):
+        adb = FakeAdb(**{"run-as": [record(""), record("", page="list"), record("", page="list", wide=True)]}, dumpsys=FRONT)
+        p = phone(adb)
+        p.open_list(sideways=True)
+        self.assertEqual(sum("run-as" in c for c in adb.calls), 3)
+        self.assertTrue(any("--es do sideways" in c for c in adb.calls))
+
+    def test_reset_waits_until_the_screen_has_turned_back(self):
+        p = phone(FakeAdb(dumpsys=FRONT))
+        answers = [True, True, False]
+        p.run = FakeAdb(**{"run-as": lambda: record(p.run_id, wide=answers.pop(0))}, dumpsys=FRONT)
+        p.reset()
+        self.assertEqual(answers, [])
 
     def test_settle_waits_for_late_text(self):
         adb = FakeAdb()

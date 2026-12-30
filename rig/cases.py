@@ -40,6 +40,18 @@ def _type(name, text, control="plain"):
     return Case(name, lambda route, phone: route.type_text(text), Received(text=text), control=control)
 
 
+def _scroll(times, sideways=False):
+    def act(route, phone):
+        phone.open_list(sideways)
+        route.look()  # some tools learn the size of the screen here, and forget it after the first scroll
+        for _ in range(times):
+            reply = route.scroll("down")
+            if not reply.ok:
+                break
+        return reply
+    return act
+
+
 LONG = " ".join(f"word{i:03d}" for i in range(150))
 MOVING = Received(taps=("Moving",))
 
@@ -49,6 +61,10 @@ CASES = [
     Case("moved, by ref", _moved_ref, MOVING, expect="refused", control="tap by ref"),
     Case("moved, by text", _moved_text, MOVING, control="tap"),
     Case("covered", _tap("Covered"), Received(taps=("Covered",)), expect="refused", control="tap"),
+    Case("scroll", _scroll(1), Received(scrolls=("down",))),
+    Case("scroll twice", _scroll(2), Received(scrolls=("down",) * 2), control="scroll"),
+    Case("sideways scroll", _scroll(1, sideways=True), Received(scrolls=("down",)), control="scroll"),
+    Case("sideways scroll twice", _scroll(2, sideways=True), Received(scrolls=("down",) * 2), control="sideways scroll"),
     _type("plain", "hello world", control=None),
     _type("special", "50%s off, it's \"5\" & $HOME `x` \\n;|<>*~#(1)"),
     _type("accents", "mañana será día 3"),

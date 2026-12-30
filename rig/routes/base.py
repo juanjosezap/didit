@@ -52,3 +52,7 @@ class Route:
 
     def type_text(self, text: str) -> Reply:
         raise NotImplementedError
+
+    def scroll(self, direction: str) -> Reply:
+        """Scrolls the content: "down" shows what is further down."""
+        raise NotImplementedError

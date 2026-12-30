@@ -1,4 +1,4 @@
-"""lusor-ai, one model-free `interact --direct` turn per action."""
+"""lusor-ai, one model-free `interact` turn per action."""
 import json
 import shutil
 import subprocess
@@ -51,12 +51,21 @@ class LusorAi(Route):
     def type_text(self, text: str) -> Reply:
         return self._turn({"type": "type", "text": text})[0]
 
+    def scroll(self, direction: str) -> Reply:
+        if not self.session:
+            raise Unreadable("the screen was not read first")
+        # Only its scripts can scroll by direction. A direct swipe would need us to choose the points.
+        return self._interact(["--id", self.session], ["--code", f"await phone.scroll({json.dumps(direction)})"])[0]
+
     def _turn(self, action: dict, session: str | None = None) -> tuple[Reply, dict, list]:
         where = ["--id", session] if session else ["--device", self.phone.serial]
+        return self._interact(where, ["--direct", json.dumps([action], ensure_ascii=False)])
+
+    def _interact(self, where: list[str], what: list[str]) -> tuple[Reply, dict, list]:
         self.phone.require_front()
         try:
             done = self.run([str(self.binary), "interact", *where, "--artifacts", str(self.folder),
-                             "--direct", json.dumps([action], ensure_ascii=False)], clean_env(), TIMEOUT)
+                             *what], clean_env(), TIMEOUT)
         except subprocess.TimeoutExpired:
             return Reply(False, f"no answer after {TIMEOUT} s", TIMEOUT * 1000, clear=False), {}, []
         try:
@@ -68,6 +77,7 @@ class LusorAi(Route):
             if done.code == 0:
                 raise Unreadable(f"lusor-ai reported success, but not in a form that can be read: {done.out}")
             return Reply(False, (done.err or done.out).strip(), done.ms, clear=False), {}, []
-        ok = done.code == 0 and answer["success"] is True and bool(actions) and all(a.get("ok") for a in actions)
+        ok = done.code == 0 and answer["success"] is True and all(a.get("ok") for a in actions)
+        ok = ok and (bool(actions) or what[0] == "--code")  # a script reports only its end
         notes = [str(x) for x in (answer.get("error"), *(a.get(k) for a in actions for k in ("error", "warning"))) if x]
         return Reply(ok, "; ".join(dict.fromkeys(notes)), done.ms, clear=ok or bool(notes)), answer, actions

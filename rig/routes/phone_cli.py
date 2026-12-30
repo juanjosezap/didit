@@ -22,7 +22,7 @@ class PhoneCli(Route):
 
     def unavailable(self) -> str | None:
         if self.mode == "daemon-dex" and not (self.dex and self.dex.is_file()):
-            return "needs --helper-dex with the path to Lusor's classes.dex, which the npm package does not include"
+            return "needs --helper-dex with the path to Lusor's classes.dex (the README says where it is)"
         if self.mode == "direct":
             usb = self.phone.usb_phones()
             if self.phone.serial not in usb:
@@ -78,6 +78,9 @@ class PhoneCli(Route):
 
     def type_text(self, text: str) -> Reply:
         return self._ask("type", text)[0]
+
+    def scroll(self, direction: str) -> Reply:
+        return self._ask("scroll", direction)[0]
 
     def _sock(self) -> str:
         return str(self.folder / "d.sock")

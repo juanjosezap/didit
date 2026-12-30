@@ -63,6 +63,8 @@ def _shown(r: Received | None) -> str:
                      f" ({len(r.text):,} characters)")
     if r.taps:
         parts.append("tap on " + ", ".join(r.taps))
+    if r.scrolls:
+        parts.append("scroll " + ", ".join(r.scrolls))
     return " and ".join(parts) or "nothing"
 
 

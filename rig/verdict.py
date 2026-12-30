@@ -7,6 +7,7 @@ class Received:
     """What the test app recorded. The app always starts empty."""
     text: str = ""
     taps: tuple[str, ...] = ()
+    scrolls: tuple[str, ...] = ()  # which way the list really moved, once per scroll
 
 
 def judge(ok: bool, want: Received, got: Received) -> str:

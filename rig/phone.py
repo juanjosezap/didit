@@ -133,13 +133,19 @@ class Phone:
         """Starts the app empty, under a new id, so an old record can never be read as a new one."""
         self.run_id = uuid.uuid4().hex[:12]
         self.shell("am", "start", "-W", "-S", "-n", ACTIVITY, "--es", "run", self.run_id)
-        self._wait(lambda s: True, "The test app did not start")
+        self._wait(lambda s: not s["wide"], "The test app did not start upright")
         self.require_front()
 
     def move_button(self) -> None:
         self.shell("am", "start", "-n", ACTIVITY, "--es", "do", "move")
         self._wait(lambda s: s["moved"], "The test app did not move its button")
         self.sleep(0.5)  # let the new layout be drawn
+
+    def open_list(self, sideways: bool = False) -> None:
+        """Shows a long list. Only the test app turns sideways: the phone's own settings stay as they are."""
+        self.shell("am", "start", "-n", ACTIVITY, "--es", "do", "sideways" if sideways else "list")
+        self._wait(lambda s: s["page"] == "list" and s["wide"] == sideways, "The test app did not show its list")
+        self.sleep(1)  # let the screen finish turning
 
     def _wait(self, ready, problem: str) -> None:
         end = self.clock() + 10
@@ -163,7 +169,7 @@ class Phone:
         for _ in range(5):
             state = self._state()
             if state is not None:
-                return Received(state["text"], tuple(state["taps"]))
+                return Received(state["text"], tuple(state["taps"]), tuple(state["scrolls"]))
             self.sleep(0.3)
         raise RigError("The test app's record could not be read.")
 

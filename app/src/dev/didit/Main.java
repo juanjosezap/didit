@@ -2,18 +2,24 @@ package dev.didit;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStreamWriter;
@@ -23,7 +29,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * Records what really arrives: the text in the field and every tap, in files/state.json.
+ * Records what really arrives: the text in the field, every tap and every scroll, in files/state.json.
  * There are no anonymous classes here, because d8 crashed on them with JDK 21.
  */
 public class Main extends Activity implements TextWatcher {
@@ -37,6 +43,12 @@ public class Main extends Activity implements TextWatcher {
   private FrameLayout page;
   private EditText field;
   private Button moving;
+  private View shown;
+  private ScrollView list;
+  private JSONArray scrolls = new JSONArray();
+  private int scrollStart;
+  private boolean scrollCounted;
+  private long lastMove;
 
   @Override public void onCreate(Bundle saved) {
     super.onCreate(saved);
@@ -46,7 +58,10 @@ public class Main extends Activity implements TextWatcher {
 
   @Override public void onNewIntent(Intent intent) {
     super.onNewIntent(intent);
-    if ("move".equals(intent.getStringExtra("do"))) move();
+    String what = intent.getStringExtra("do");
+    if ("move".equals(what)) move();
+    else if ("list".equals(what)) list(false);
+    else if ("sideways".equals(what)) list(true);
     else build(intent);
   }
 
@@ -54,11 +69,13 @@ public class Main extends Activity implements TextWatcher {
     String id = intent.getStringExtra("run");
     run = id == null ? "" : id;
     taps = new JSONArray();
+    scrolls = new JSONArray();
     moved = false;
+    list = null;
 
     page = new FrameLayout(this);
     page.setOnClickListener(v -> tapped("Background"));
-    setContentView(page);
+    show(page);
 
     // A tool may tap the field to focus it, so taps on it are not recorded.
     field = new EditText(this);
@@ -92,6 +109,55 @@ public class Main extends Activity implements TextWatcher {
     p.topMargin += dp(72);
     moving.setLayoutParams(p);
     button("Intruder", 16, 464);
+    save();
+  }
+
+  /** Shows a long list instead of the buttons. Sideways turns the screen for this app only. */
+  private void list(boolean sideways) {
+    setRequestedOrientation(sideways ? ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+        : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+    LinearLayout rows = new LinearLayout(this);
+    rows.setOrientation(LinearLayout.VERTICAL);
+    for (int i = 1; i <= 300; i++) {
+      TextView row = new TextView(this);
+      String name = "Row " + i;
+      row.setText(name);
+      row.setPadding(dp(16), dp(16), dp(16), dp(16));
+      row.setOnClickListener(v -> tapped(name));
+      rows.addView(row);
+    }
+    list = new ScrollView(this);
+    list.addView(rows);
+    list.setOnScrollChangeListener((v, x, y, oldX, oldY) -> scrolled(y, oldY));
+    show(list);
+    save();
+  }
+
+  private void show(View v) {
+    shown = v;
+    setContentView(v);
+    v.addOnLayoutChangeListener((a, b, c, d, e, f, g, h, i) -> save());  // also when the screen has turned
+  }
+
+  @Override public boolean dispatchTouchEvent(MotionEvent e) {
+    if (e.getActionMasked() == MotionEvent.ACTION_DOWN && list != null) startScroll(list.getScrollY());
+    return super.dispatchTouchEvent(e);
+  }
+
+  private void startScroll(int y) {
+    scrollStart = y;
+    scrollCounted = false;
+  }
+
+  /** Counts each scroll once, by where the list really went. A tremble under 24 dp does not count. */
+  private void scrolled(int y, int oldY) {
+    long now = SystemClock.uptimeMillis();
+    // A tool can also scroll without touching. Then a pause marks the start of the next scroll.
+    if (now - lastMove > 700 && scrollCounted) startScroll(oldY);
+    lastMove = now;
+    if (scrollCounted || Math.abs(y - scrollStart) < dp(24)) return;
+    scrollCounted = true;
+    scrolls.put(y > scrollStart ? "down" : "up");
     save();
   }
 
@@ -133,10 +199,16 @@ public class Main extends Activity implements TextWatcher {
 
   private void write() {
     saveDue = false;
+    if (shown.getWidth() == 0) {  // not drawn yet, so it is not known which way the screen is turned
+      save();
+      return;
+    }
     File tmp = new File(getFilesDir(), "state.tmp");
     try (Writer w = new OutputStreamWriter(new FileOutputStream(tmp), StandardCharsets.UTF_8)) {
       w.write(new JSONObject().put("run", run).put("moved", moved)
-          .put("text", field.getText().toString()).put("taps", taps).toString());
+          .put("text", field.getText().toString()).put("taps", taps)
+          .put("scrolls", scrolls).put("page", list == null ? "buttons" : "list")
+          .put("wide", shown.getWidth() > shown.getHeight()).toString());
     } catch (Exception e) {
       throw new RuntimeException(e);
     }
