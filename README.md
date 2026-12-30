@@ -42,7 +42,7 @@ You need Linux or macOS, Python 3.10 or newer, Node.js with npm, `adb`, and an A
 
 The report is saved in `reports/`, as Markdown to read and JSON to compare.
 
-**What it does to your phone:** it installs a test app called didit and removes it at the end, also after an error or Ctrl-C. Don't touch the phone during a run. It stops if another app is in front. Play Protect may ask to send the test app to Google, and the run waits up to three minutes for your answer. "Don't send" works.
+**What it does to your phone:** it installs a test app called didit and removes it at the end, also after an error or Ctrl-C. Don't touch the phone during a run. Keep the computer plugged in and awake too: if the connection is lost, nothing can be removed until the next run. It stops if another app is in front. Play Protect may ask to send the test app to Google, and the run waits up to three minutes for your answer. "Don't send" works.
 
 **What it does to your computer:** the `direct` route has to stop the `adb` server while it uses the phone, and starts it again after each action. Leave that route out if something else is using `adb`:
 
