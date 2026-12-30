@@ -23,10 +23,10 @@ Both problems were reported to Lusor, with fixes, and are gone in 0.7.2: [moved 
 
 In phone-cli 0.7.2 and lusor-ai 0.2.11, most cases pass on all five routes: taps, buttons that moved, scrolling, and text of up to 500 characters. These problems are still open:
 
-- Text with a tab can press a button, on every route. Android's Tab key moves to the next button, and a space then presses it.
+- Text with a tab can press a button, on every route. Android's Tab key moves to the next button, and a space then presses it ([reported](https://github.com/lusor-ai/phone-cli/issues/33)).
 - A tap on a covered button lands on what covers it, on every route ([known](https://github.com/lusor-ai/lusor/issues/76)).
-- Over Direct ADB, accents and emoji type nothing, and `%s` becomes a space.
-- With the Android helper, 1,199 characters time out. The tool reports this one correctly.
+- Over Direct ADB, accents and emoji type nothing ([reported](https://github.com/lusor-ai/phone-cli/issues/34)), and `%s` becomes a space ([reported](https://github.com/lusor-ai/phone-cli/issues/35)).
+- With the Android helper, 1,199 characters time out. The tool gives an error, as it should ([reported](https://github.com/lusor-ai/phone-cli/issues/36)).
 
 [The full report](examples/phone-cli-0.7.2-lusor-ai-0.2.11-android16.md) has every result.
 
