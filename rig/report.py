@@ -135,9 +135,14 @@ def to_markdown(meta: dict, rows) -> str:
     if problems:
         out += ["", "## Every unexpected result", "",
                 "Long texts are shortened here. The JSON file next to this report has them complete.", ""]
+        attempts = defaultdict(list)
         for r in problems:
-            out.append(f"- **{r.case}**, {r.route}, attempt {r.attempt}: {r.verdict}. Asked for {_shown(r.want)}. "
-                       f"App got {_shown(r.got)}." + (f" Tool said: {_code(' '.join(r.note.split()))}" if r.note else ""))
+            said = f" Tool said: {_code(' '.join(r.note.split()))}" if r.note else ""
+            result = f"{r.verdict}. Asked for {_shown(r.want)}. App got {_shown(r.got)}.{said}"
+            attempts[r.case, r.route, result].append(str(r.attempt))
+        for (case, route, result), which in attempts.items():
+            numbers = " and ".join(filter(None, (", ".join(which[:-1]), which[-1])))
+            out.append(f"- **{case}**, {route}, attempt{'s' if len(which) > 1 else ''} {numbers}: {result}")
     out += ["", "## Run it again", "", f"    {meta['command']}", ""]
     return "\n".join(out)
 

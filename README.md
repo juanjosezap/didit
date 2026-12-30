@@ -36,11 +36,13 @@ You need Linux or macOS, Python 3.10 or newer, Node.js with npm, `adb`, and an A
 
 3. Connect the phone, unlock it, and run:
 
-       ./didit run
+       ./didit run --routes adb --repeat 1
 
-A full run takes about 30 minutes. The report is saved in `reports/`, as Markdown to read and JSON to compare.
+   That is a quick look, about two minutes. `./didit run` does everything three times, in about 30 minutes.
 
-**What it does to your phone:** it installs a test app called didit and removes it at the end, also after an error or Ctrl-C. Don't touch the phone during a run. It stops if another app is in front. Play Protect may ask to send the test app to Google, and the run waits until you answer. "Don't send" works.
+The report is saved in `reports/`, as Markdown to read and JSON to compare.
+
+**What it does to your phone:** it installs a test app called didit and removes it at the end, also after an error or Ctrl-C. Don't touch the phone during a run. It stops if another app is in front. Play Protect may ask to send the test app to Google, and the run waits up to three minutes for your answer. "Don't send" works.
 
 **What it does to your computer:** the `direct` route has to stop the `adb` server while it uses the phone, and starts it again after each action. Leave that route out if something else is using `adb`:
 
@@ -56,7 +58,7 @@ It needs no account or API key, and didit itself sends nothing anywhere. Reports
     ./didit run --phone-cli 0.7.0
     ./didit compare reports/old.json reports/new.json
 
-The `daemon-dex` route needs Lusor's helper file, `classes.dex`. Since 0.7.2, phone-cli downloads it when it first runs, to `~/.phone-cli/bin/<version>/<system>/android-engine/`. Pass its path with `--helper-dex`. Without it, that route is skipped.
+The `daemon-dex` route needs Lusor's helper file, `classes.dex`. From 0.7.2 on, phone-cli downloads it to `~/.phone-cli/` when it first starts, which `./didit setup` takes care of. For older versions or your own build, give its path with `--helper-dex`, or that route is skipped.
 
 The sideways cases turn the screen for the test app only. Your phone's rotation setting stays as it is.
 

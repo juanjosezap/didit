@@ -43,6 +43,13 @@ class MarkdownTest(unittest.TestCase):
         self.assertIn("attempt 2", md)
         self.assertEqual(md.count("it `said` this"), 2)
 
+    def test_attempts_with_the_same_result_share_one_line(self):
+        md = to_markdown(META, rows("tap", "LIED", "pass", "LIED") + rows("tap", "LIED", route="daemon"))
+        self.assertIn("- **tap**, adb, attempts 1 and 3: LIED.", md)
+        self.assertIn("- **tap**, daemon, attempt 1: LIED.", md)
+        self.assertEqual(md.count("- **tap**"), 2)
+        self.assertIn("attempts 1, 2 and 3:", to_markdown(META, rows("tap", "LIED", "LIED", "LIED")))
+
     def test_long_text_shows_how_much_arrived(self):
         md = to_markdown(META, rows("long", "LIED", got=Received("y" * 548)))
         self.assertIn("(548 characters)", md)

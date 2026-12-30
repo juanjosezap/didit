@@ -22,7 +22,7 @@ class PhoneCli(Route):
 
     def unavailable(self) -> str | None:
         if self.mode == "daemon-dex" and not (self.dex and self.dex.is_file()):
-            return "needs --helper-dex with the path to Lusor's classes.dex (the README says where it is)"
+            return "Lusor's helper file was not found. Run ./didit setup again, or give its path with --helper-dex"
         if self.mode == "direct":
             usb = self.phone.usb_phones()
             if self.phone.serial not in usb:

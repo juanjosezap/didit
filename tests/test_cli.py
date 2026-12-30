@@ -78,6 +78,25 @@ print("cleaned", phone.cleaned, code)
         self.assertIn("cleaned True 1", done.stdout)
 
 
+class HelperTest(unittest.TestCase):
+    def setUp(self):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        self.home = Path(d.name)
+        self.file = self.home / ".phone-cli/bin/0.7.2/linux-x64/android-engine/classes.dex"
+
+    def test_finds_the_helper_phone_cli_downloaded(self):
+        self.assertIsNone(cli.find_helper("0.7.2", self.home))
+        self.file.parent.mkdir(parents=True)
+        self.file.touch()
+        self.assertEqual(cli.find_helper("0.7.2", self.home), self.file)
+
+    def test_never_uses_the_helper_of_another_version(self):
+        self.file.parent.mkdir(parents=True)
+        self.file.touch()
+        self.assertIsNone(cli.find_helper("0.7.1", self.home))
+
+
 class ArgumentsTest(unittest.TestCase):
     def test_choosing_a_case_brings_its_controls(self):
         self.assertEqual([c.name for c in cli.pick_cases("1,199 characters")], ["plain", "300 characters", "1,199 characters"])

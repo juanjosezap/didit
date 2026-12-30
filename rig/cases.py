@@ -70,7 +70,8 @@ CASES = [
     _type("accents", "mañana será día 3"),
     _type("emoji", "ok 👍🏽 done"),
     _type("lines", "line1\nline2"),
-    _type("tab", "a\tb"),
+    # As a key press, Tab moves to the next button. Then "b" is lost and the space presses that button.
+    _type("tab", "a\tb c"),
     _type("300 characters", LONG[:300]),
     # Android drops keys that wait about 10 s, so 500 is near the edge on some phones.
     _type("500 characters", LONG[:500], control="300 characters"),

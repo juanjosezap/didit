@@ -16,6 +16,7 @@ from rig.phone import Phone, RigError, adb_path, choose_device
 from rig.report import grid, write
 from rig.routes.lusor_ai import LusorAi
 from rig.routes.phone_cli import PhoneCli
+from rig.routes.process import clean_env
 from rig.runner import run_all
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -52,10 +53,15 @@ def tool_folder(package: str, version: str) -> Path:
     return ROOT / "tools" / f"{package}-{version}"
 
 
+def find_helper(version: str, home: Path) -> Path | None:
+    """Lusor's helper file, where phone-cli saves it when it first runs. Versions before 0.7.2 do not have it."""
+    return next(iter(sorted(home.glob(f".phone-cli/bin/{version}/*/android-engine/classes.dex"))), None)
+
+
 def setup(args) -> int:
     if not shutil.which("npm"):
         raise RigError("npm was not found. Install Node.js first.")
-    for package, version in (("phone-cli", args.phone_cli), ("lusor-ai", args.lusor_ai)):
+    for package, version, command in (("phone-cli", args.phone_cli, "phone"), ("lusor-ai", args.lusor_ai, "lusor-ai")):
         folder = tool_folder(package, version)
         folder.mkdir(parents=True, exist_ok=True)
         print(f"Installing {package} {version} into {folder.relative_to(ROOT)}", flush=True)
@@ -63,6 +69,14 @@ def setup(args) -> int:
                                f"{package}@{version}"])
         if done.returncode != 0:
             raise RigError(f"npm could not install {package} {version}.")
+        # The first start downloads the rest of phone-cli, so do it now and not in the middle of a run.
+        try:
+            started = subprocess.run([_binary(package, version, command), "--version"], env=clean_env(),
+                                     stdout=subprocess.DEVNULL, timeout=300).returncode == 0
+        except (OSError, subprocess.TimeoutExpired):
+            started = False
+        if not started:
+            raise RigError(f"{package} {version} was installed, but it does not start.")
     print("Ready." if APK.is_file() else "Tools are ready. The test app is missing: see the README to get or build it.")
     return 0
 
@@ -139,8 +153,9 @@ def run(args) -> int:
     except subprocess.TimeoutExpired:
         raise RigError("adb did not answer within 30 s.") from None
     phone = Phone(choose_device(listed, args.device))
+    helper = args.helper_dex or (None if args.phone_bin else find_helper(args.phone_cli, Path.home()))
     routes = [LusorAi(phone, lusor_bin) if n == "lusor-ai" else
-              PhoneCli(phone, phone_bin.absolute(), n, args.helper_dex, args.label) for n in names]
+              PhoneCli(phone, phone_bin.absolute(), n, helper, args.label) for n in names]
     return execute(phone, routes, pick_cases(args.cases), args.repeat, APK, ROOT / "reports", _command(args))
 
 
@@ -183,7 +198,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--repeat", type=_repeat, default=3, metavar="N")
     r.add_argument("--phone-bin", type=Path, metavar="PATH", help="test your own phone-cli build; needs --label")
     r.add_argument("--label", help="what to call that build in the report")
-    r.add_argument("--helper-dex", type=Path, metavar="PATH", help="Lusor's classes.dex, for the daemon-dex route")
+    r.add_argument("--helper-dex", type=Path, metavar="PATH", help="Lusor's classes.dex, if the daemon-dex route cannot find it")
     c = commands.add_parser("compare", help="show what changed between two runs")
     c.add_argument("old", type=Path)
     c.add_argument("new", type=Path)
