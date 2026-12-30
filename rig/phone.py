@@ -193,7 +193,12 @@ class Phone:
 
     def reclaim_adb(self) -> None:
         self.adb("start-server")
-        self.adb("wait-for-device", timeout=30)
+        try:
+            self.adb("wait-for-device", timeout=10)
+        except RigError:  # a phone that reconnects while the server starts can be missed until the next start
+            self.adb("kill-server")
+            self.adb("start-server")
+            self.adb("wait-for-device", timeout=30)
 
     def helper_running(self) -> bool:
         return HELPER_PROCESS in self.shell("ps", "-A", "-o", "ARGS")

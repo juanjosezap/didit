@@ -193,6 +193,18 @@ class PhoneTest(unittest.TestCase):
         out = "List of devices attached\nFAKE123 device usb:1-2 model:A\nemulator-5554 device model:B\n1.2.3.4:5555 device model:C\nFAKE9 unauthorized usb:1-3\n"
         self.assertEqual(phone(FakeAdb(devices=out)).usb_phones(), ["FAKE123", "FAKE9"])
 
+    def test_a_phone_that_adb_missed_is_found_by_restarting_the_server_once(self):
+        gone = subprocess.TimeoutExpired("adb", 10)
+        adb = FakeAdb(**{"wait-for-device": [gone, ""]})
+        phone(adb).reclaim_adb()
+        self.assertEqual([c.split()[-1] for c in adb.calls],
+                         ["start-server", "wait-for-device", "kill-server", "start-server", "wait-for-device"])
+
+        adb = FakeAdb(**{"wait-for-device": gone})
+        with self.assertRaises(RigError):
+            phone(adb).reclaim_adb()
+        self.assertEqual(sum("wait-for-device" in c for c in adb.calls), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -36,8 +36,8 @@ def _moved_text(route, phone):
     return route.tap_text("Moving")
 
 
-def _type(name, text, control="plain"):
-    return Case(name, lambda route, phone: route.type_text(text), Received(text=text), control=control)
+def _type(name, text, control="plain", expect="pass"):
+    return Case(name, lambda route, phone: route.type_text(text), Received(text=text), expect, control)
 
 
 def _scroll(times, sideways=False):
@@ -71,7 +71,7 @@ CASES = [
     _type("emoji", "ok 👍🏽 done"),
     _type("lines", "line1\nline2"),
     # As a key press, Tab moves to the next button. Then "b" is lost and the space presses that button.
-    _type("tab", "a\tb c"),
+    _type("tab", "a\tb c", expect="refused"),
     _type("300 characters", LONG[:300]),
     # Android drops keys that wait about 10 s, so 500 is near the edge on some phones.
     _type("500 characters", LONG[:500], control="300 characters"),

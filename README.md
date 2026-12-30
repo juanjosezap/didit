@@ -21,14 +21,21 @@ plain             pass 3/3     pass 3/3
 
 Both problems were reported to Lusor, with fixes, and are gone in 0.7.2: [moved button](https://github.com/lusor-ai/phone-cli/issues/12) and [long text](https://github.com/lusor-ai/phone-cli/issues/13).
 
-In phone-cli 0.7.2 and lusor-ai 0.2.11, most cases pass on all five routes: taps, buttons that moved, scrolling, and text of up to 500 characters. These problems are still open:
+Later runs on 0.7.2 found four more, which were reported and are fixed in 0.7.3. The same phone, before and after (three tries each):
 
-- Text with a tab can press a button, on every route. Android's Tab key moves to the next button, and a space then presses it ([reported](https://github.com/lusor-ai/phone-cli/issues/33)).
+| Problem | Route | 0.7.2 | 0.7.3 |
+| --- | --- | --- | --- |
+| [Text with a tab](https://github.com/lusor-ai/phone-cli/issues/33) could press a button | all four of phone-cli's | LIED | refused, which is right |
+| [Accents and emoji](https://github.com/lusor-ai/phone-cli/issues/34) typed nothing | `direct` | LIED | refused, with a clear error |
+| [`%s`](https://github.com/lusor-ai/phone-cli/issues/35) became a space | `direct` | LIED | pass |
+| [1,199 characters](https://github.com/lusor-ai/phone-cli/issues/36) timed out | `daemon-dex` | failed | pass |
+
+Two problems were still open on 30 December 2026, with phone-cli 0.7.3 and lusor-ai 0.2.11:
+
 - A tap on a covered button lands on what covers it, on every route ([known](https://github.com/lusor-ai/lusor/issues/76)).
-- Over Direct ADB, accents and emoji type nothing ([reported](https://github.com/lusor-ai/phone-cli/issues/34)), and `%s` becomes a space ([reported](https://github.com/lusor-ai/phone-cli/issues/35)).
-- With the Android helper, 1,199 characters time out. The tool gives an error, as it should ([reported](https://github.com/lusor-ai/phone-cli/issues/36)).
+- In lusor-ai, text with a tab can still press a button. Lusor has [fixed this in the source](https://github.com/lusor-ai/lusor/releases/tag/v0.7.33), but the fix is not on npm yet.
 
-[The full report](examples/phone-cli-0.7.2-lusor-ai-0.2.11-android16.md) has every result.
+Full reports: [0.7.3](examples/phone-cli-0.7.3-lusor-ai-0.2.11-android16.md) and [0.7.2](examples/phone-cli-0.7.2-lusor-ai-0.2.11-android16.md).
 
 This is an independent project, not made by Lusor. It tests two of their open tools, [phone-cli](https://github.com/lusor-ai/phone-cli) and [lusor-ai](https://github.com/lusor-ai/lusor).
 
@@ -75,7 +82,7 @@ The sideways cases turn the screen for the test app only. Your phone's rotation 
 
 - `pass`: the tool said ok, and the app got the right thing.
 - `LIED`: the tool said ok, and the app got something else or nothing.
-- `refused`: the tool reported an error, and nothing reached the app. This is the right answer when a button has moved or is covered. In other cases, a refusal every time means a missing feature.
+- `refused`: the tool reported an error, and nothing reached the app. This is the right answer when a button has moved or is covered, or when the text has a tab, which could press a button. In other cases, a refusal every time means a missing feature.
 - `false alarm`: the tool reported an error, but the app got the right thing.
 - `failed`: the tool hung or crashed, or it reported an error and the app got something wrong.
 - `skipped`: not tested, with the reason.

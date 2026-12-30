@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 APK = ROOT / "app/out/didit.apk"
 ROUTES = ["adb", "daemon", "daemon-dex", "direct", "lusor-ai"]
 STOPS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)  # Ctrl-C, kill, and a closed terminal
-PHONE_CLI, LUSOR_AI = "0.7.2", "0.2.11"
+PHONE_CLI, LUSOR_AI = "0.7.3", "0.2.11"
 
 
 def pick_cases(names: str | None) -> list[Case]:
