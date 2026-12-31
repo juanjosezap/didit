@@ -83,6 +83,14 @@ class PhoneTest(unittest.TestCase):
         with self.assertRaisesRegex(RigError, "test app is not in front"):
             p.require_front()
 
+    def test_reset_waits_until_the_app_has_slid_in(self):
+        adb = FakeAdb(dumpsys_window=FRONT)
+        p = phone(adb)
+        adb.rules["run-as"] = lambda: record(p.run_id)
+        p.reset()
+        self.assertGreaterEqual(p.clock(), 1)
+        self.assertIn("dumpsys window", adb.calls[-1])  # still in front after the wait
+
     def test_reset_waits_for_its_own_record(self):
         adb = FakeAdb(dumpsys_window=FRONT)
         p = phone(adb)

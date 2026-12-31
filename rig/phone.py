@@ -135,6 +135,7 @@ class Phone:
         self.run_id = uuid.uuid4().hex[:12]
         self.shell("am", "start", "-W", "-S", "-n", ACTIVITY, "--es", "run", self.run_id)
         self._wait(lambda s: not s["wide"], "The test app did not start upright")
+        self.sleep(1)  # Android slides the app in, and a fast tool could read the screen before it stops
         self.require_front()
 
     def move_button(self) -> None:
